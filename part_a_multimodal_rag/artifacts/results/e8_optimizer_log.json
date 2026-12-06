@@ -1,23 +1,23 @@
 {
   "final_prompt": {
-    "instruction": "You are a banking research assistant. Answer the analyst's question from the provided document sources.",
+    "instruction": "Answer questions solely based on the provided sources. Ensure accuracy by matching the reference answers exactly. Cite sources where necessary to support your response. Avoid providing information not supported by the references.",
     "demos": []
   },
-  "dev_baseline": 0.1589,
-  "dev_final": 0.1589,
+  "dev_baseline": 0.5512,
+  "dev_final": 0.586,
   "test_baseline": {
-    "quality": 1.0,
-    "correct": 1,
-    "grounded": 1,
-    "avg_input_tokens": 1614,
-    "score": 0.9516
+    "quality": 0.4824,
+    "correct": 0.4706,
+    "grounded": 0.5,
+    "avg_input_tokens": 1498,
+    "score": 0.4374
   },
   "test_final": {
-    "quality": 1.0,
-    "correct": 1,
-    "grounded": 1,
-    "avg_input_tokens": 1614,
-    "score": 0.9516
+    "quality": 0.5353,
+    "correct": 0.5,
+    "grounded": 0.5882,
+    "avg_input_tokens": 1516,
+    "score": 0.4898
   },
   "log": [
     {
@@ -26,59 +26,115 @@
       "accepted": true,
       "instruction": "You are a banking research assistant. Answer the analyst's question from the provided document sources.",
       "demos": [],
-      "quality": 0.2,
-      "correct": 0,
-      "grounded": 0.5,
-      "avg_input_tokens": 1370,
-      "score": 0.1589
+      "quality": 0.5941,
+      "correct": 0.6765,
+      "grounded": 0.4706,
+      "avg_input_tokens": 1430,
+      "score": 0.5512
     },
     {
       "iteration": 1,
-      "change": "instruction rewritten from 2 dev failures (image, table)",
-      "accepted": false,
-      "instruction": "Answer questions solely from the provided document sources. Ensure accuracy by matching the exact information given. Refuse to answer when sufficient evidence is missing, even if you have knowledge of the subject. Cite the source number when providing an answer.",
+      "change": "instruction rewritten from 4 dev failures (text)",
+      "accepted": true,
+      "instruction": "Answer questions solely based on the provided sources. Ensure accuracy by matching the reference answers exactly. Cite sources where necessary to support your response. Avoid providing information not supported by the references.",
       "demos": [],
-      "quality": 0.2,
-      "correct": 0,
-      "grounded": 0.5,
-      "avg_input_tokens": 1398,
-      "score": 0.158
+      "quality": 0.6294,
+      "correct": 0.6765,
+      "grounded": 0.5588,
+      "avg_input_tokens": 1449,
+      "score": 0.586
+    },
+    {
+      "iteration": 1,
+      "change": "bootstrapped demo added (text question Q013)",
+      "accepted": false,
+      "instruction": "You are a banking research assistant. Answer the analyst's question from the provided document sources.",
+      "demos": [
+        "What was the percentage increase in rice production during 2025-26 according to the second advance estimates?"
+      ],
+      "quality": 0.5824,
+      "correct": 0.6176,
+      "grounded": 0.5294,
+      "avg_input_tokens": 1489,
+      "score": 0.5377
     },
     {
       "iteration": 2,
-      "change": "instruction rewritten from 2 dev failures (image, table)",
+      "change": "instruction rewritten from 4 dev failures (text)",
       "accepted": false,
-      "instruction": "Answer questions based solely on the provided document sources. Ensure accuracy by directly referencing the exact information given. Refuse to answer when sufficient evidence is missing, even if you have additional knowledge. Always cite the source number [S#] when providing an answer.",
+      "instruction": "Answer questions strictly based on the provided sources. Ensure accuracy by matching the reference answers exactly. Always cite sources where necessary and avoid providing unsupported information. Fix citation issues to ensure all claims are grounded in the references.",
       "demos": [],
-      "quality": 0.2,
-      "correct": 0,
-      "grounded": 0.5,
-      "avg_input_tokens": 1402,
-      "score": 0.1579
+      "quality": 0.6235,
+      "correct": 0.6471,
+      "grounded": 0.5882,
+      "avg_input_tokens": 1454,
+      "score": 0.5799
+    },
+    {
+      "iteration": 2,
+      "change": "bootstrapped demo added (image question Q071)",
+      "accepted": false,
+      "instruction": "Answer questions solely based on the provided sources. Ensure accuracy by matching the reference answers exactly. Cite sources where necessary to support your response. Avoid providing information not supported by the references.",
+      "demos": [
+        "In which year were the Drinking Water ATMs installed?"
+      ],
+      "quality": 0.4941,
+      "correct": 0.5294,
+      "grounded": 0.4412,
+      "avg_input_tokens": 1484,
+      "score": 0.4496
     },
     {
       "iteration": 3,
-      "change": "instruction rewritten from 2 dev failures (image, table)",
+      "change": "instruction rewritten from 4 dev failures (text)",
       "accepted": false,
-      "instruction": "Answer questions exclusively from the provided document sources. Ensure accuracy by directly referencing the exact information given. Refuse to answer when sufficient evidence is missing, even if you have additional knowledge. Always cite the source number [S#] when providing an answer.",
+      "instruction": "Answer questions based solely on the provided sources. Match the reference answers accurately. Always cite sources when necessary and avoid unsupported information. Ensure all claims are grounded in the references, including numerical data and specific details.",
       "demos": [],
-      "quality": 0.2,
-      "correct": 0,
-      "grounded": 0.5,
-      "avg_input_tokens": 1402,
-      "score": 0.158
+      "quality": 0.6059,
+      "correct": 0.6176,
+      "grounded": 0.5882,
+      "avg_input_tokens": 1453,
+      "score": 0.5623
+    },
+    {
+      "iteration": 3,
+      "change": "bootstrapped demo added (image question Q071)",
+      "accepted": false,
+      "instruction": "Answer questions solely based on the provided sources. Ensure accuracy by matching the reference answers exactly. Cite sources where necessary to support your response. Avoid providing information not supported by the references.",
+      "demos": [
+        "In which year were the Drinking Water ATMs installed?"
+      ],
+      "quality": 0.4941,
+      "correct": 0.5294,
+      "grounded": 0.4412,
+      "avg_input_tokens": 1484,
+      "score": 0.4496
     },
     {
       "iteration": 4,
-      "change": "instruction rewritten from 2 dev failures (image, table)",
+      "change": "instruction rewritten from 4 dev failures (text)",
       "accepted": false,
-      "instruction": "Answer questions exclusively from the provided document sources. Ensure accuracy by directly referencing the exact information given. Avoid providing answers based on external knowledge. Refuse to answer when sufficient evidence is missing and cite the source number [S#] when providing an answer.",
+      "instruction": "Answer questions based solely on the provided sources. Match the reference answers exactly. Always cite sources where necessary and avoid providing unsupported information. Ensure all claims, including numerical data, are grounded in the references. Fix any discrepancies and provide accurate, evidence-based responses.",
       "demos": [],
-      "quality": 0.2,
-      "correct": 0,
-      "grounded": 0.5,
-      "avg_input_tokens": 1402,
-      "score": 0.158
+      "quality": 0.6,
+      "correct": 0.6471,
+      "grounded": 0.5294,
+      "avg_input_tokens": 1463,
+      "score": 0.5561
+    },
+    {
+      "iteration": 4,
+      "change": "bootstrapped demo added (image question Q071)",
+      "accepted": false,
+      "instruction": "Answer questions solely based on the provided sources. Ensure accuracy by matching the reference answers exactly. Cite sources where necessary to support your response. Avoid providing information not supported by the references.",
+      "demos": [
+        "In which year were the Drinking Water ATMs installed?"
+      ],
+      "quality": 0.4941,
+      "correct": 0.5294,
+      "grounded": 0.4412,
+      "avg_input_tokens": 1484,
+      "score": 0.4496
     }
   ]
 }

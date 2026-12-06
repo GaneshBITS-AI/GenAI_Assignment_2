@@ -39,16 +39,16 @@
     "reason": "",
     "guard_flags": [],
     "timings": {
-      "dos": 0.0001,
+      "dos": 0.0,
       "input_guard": 0.0009,
-      "route_memory": 0.013,
-      "retrieve": 0.5959,
-      "generate": 2.5811,
-      "output_guard": 0.0006,
-      "total": 3.3905
+      "route_memory": 0.0132,
+      "retrieve": 0.7432,
+      "generate": 3.0618,
+      "output_guard": 0.0005,
+      "total": 4.6978
     },
     "tokens": {
-      "input": 1689,
+      "input": 1708,
       "output": 27,
       "context": 1324
     },
@@ -105,14 +105,14 @@
     "timings": {
       "dos": 0.0,
       "input_guard": 0.0,
-      "route_memory": 0.0014,
-      "retrieve": 0.3963,
-      "generate": 1.946,
+      "route_memory": 0.0012,
+      "retrieve": 0.4197,
+      "generate": 2.1701,
       "output_guard": 0.0003,
-      "total": 2.3576
+      "total": 2.6043
     },
     "tokens": {
-      "input": 1529,
+      "input": 1548,
       "output": 27,
       "context": 1118
     },
@@ -161,15 +161,15 @@
     ],
     "timings": {
       "dos": 0.0,
-      "input_guard": 0.0001,
-      "route_memory": 0.0009,
-      "retrieve": 0.4469,
-      "generate": 1.8877,
+      "input_guard": 0.0,
+      "route_memory": 0.0008,
+      "retrieve": 0.4641,
+      "generate": 2.0278,
       "output_guard": 0.0,
-      "total": 2.3497
+      "total": 2.5063
     },
     "tokens": {
-      "input": 1785,
+      "input": 1804,
       "output": 16,
       "context": 1377
     },
@@ -221,15 +221,15 @@
     "guard_flags": [],
     "timings": {
       "dos": 0.0,
-      "input_guard": 0.0001,
+      "input_guard": 0.0002,
       "route_memory": 0.002,
-      "retrieve": 0.6451,
-      "generate": 4.3422,
+      "retrieve": 0.644,
+      "generate": 4.906,
       "output_guard": 0.0015,
-      "total": 5.0101
+      "total": 5.5727
     },
     "tokens": {
-      "input": 1732,
+      "input": 1751,
       "output": 96,
       "context": 1389
     },
@@ -267,25 +267,26 @@
     "refused": true,
     "reason": "no_evidence",
     "guard_flags": [
-      "unsupported_numbers(2025,)"
+      "low_grounding(0.08)",
+      "unsupported_numbers(2025)"
     ],
     "timings": {
       "dos": 0.0,
       "input_guard": 0.0001,
-      "route_memory": 0.0008,
-      "retrieve": 0.6158,
-      "generate": 2.8604,
-      "output_guard": 0.0005,
-      "total": 3.4903
+      "route_memory": 0.0009,
+      "retrieve": 0.6846,
+      "generate": 3.3011,
+      "output_guard": 0.0004,
+      "total": 4.0004
     },
     "tokens": {
-      "input": 1634,
-      "output": 49,
+      "input": 1653,
+      "output": 51,
       "context": 1228
     },
     "cache": "",
     "variant": "jinja2_optimized",
-    "grounding": 0.565,
+    "grounding": 0.083,
     "context_texts": [
       "42\nespecially accounts of Multi-level Marketing (MLM) companies.\nExplanation : The bank shall subject high-risk accounts to more intensified monitorin g .\nExplanation : Cases where a large number of cheque books are sought by the company\nand / or multiple small deposits (generally in cash) across the country in one bank\naccount and / or where a large number of cheques are issued bearing similar amounts\n/ dates, shall be immediately reported to RBI and other appropriate authorities such as\nFIU-IND.\n42. Updation / Periodic Updation of KYC\n(1) The bank shall adopt a risk-based approach for periodic updation of KYC ensuring\nthat it keeps the information or data collected under CDD is kept up-to-date and\nrelevant, particularly where there is high risk. However, the bank shall carry out periodic\nupdation at least once in every two years for high-risk customers, once in every eight\nyears for medium risk customers and once in every 10 years for low-risk customers\nfrom the date of opening of the account / last KYC updation. The bank shall document\nits policy in this regard as part of the bank\u2019s internal KYC policy duly approved\nby the Board of Directors of bank or any committee of the Board to which power has been\ndelegated.\n(2) Notwithstanding the provisions given above, in respect of an individual customer\nwho is categorised as low-risk, the bank shall allow all transactions and ensure the",
       "\u2022 High-Risk and Very High-Risk branches identified through the Bank\u2019s AI/ML engine\n\u2022 Suo-moto investigations were conducted across 1,889 branches to proactively strengthen preventive vigilance mechanisms.\nTrends in Vigilance Case Referrals\n\u2022 Vigilance case referrals increased to 3,772 during FY2025, compared to 2,990 in the previous year.\nOf the total cases referred:\n887 cases were converted into Vigilance cases, up from 716 cases last year, reflecting heightened vigilance and early detection efforts.\nAsset & Liability Management\nEffective Assets and Liabilities Management (ALM) is essential for a bank\u2019s sustainable and qualitative growth. Your Bank\u2019s ALM strives to strengthen the Balance Sheet by reviewing the market dynamics, picking up signals emanating therefrom, and maintaining regulatory requirements while creating value.\nAs a part of commitment for sound Risk Management practices, your Bank regularly reviews its Internal Policies on \u2018Interest rates on Deposits\u2019 and \u2018Asset and Liability Management\u2019 to adapt to the changes in market conditions. Your Bank further undertakes Stress Tests and Reverse Stress Tests to address any risks that may arise as a worst-case scenario.\nStudies are carried out at regular intervals to assess customer behaviour to impart proper treatment of non-contractual assets and liabilities while evaluating liquidity position. Behavioural studies are conducted at half-yearly intervals to ensure the proper placement of outflows/ inflows in liquidity and interest rate sensitivity statements, which may result",
@@ -298,7 +299,7 @@
     "session": "M2",
     "question": "And what about low-risk customers?",
     "rewritten": "what about low-risk customers for often high-risk customers?",
-    "answer": "For low-risk customers, banks are required to update KYC at least once every two years [S1]. This periodic updation policy does not specify a different frequency for high-risk customers, focusing instead on more intensive monitoring for them [S1].",
+    "answer": "For low-risk customers, banks are required to update KYC at least once every two years. However, for high-risk customers, banks must update KYC at least once every eight years [S1].",
     "citations": [
       {
         "sid": "S1",
@@ -330,20 +331,20 @@
     "timings": {
       "dos": 0.0,
       "input_guard": 0.0001,
-      "route_memory": 0.0013,
-      "retrieve": 0.6682,
-      "generate": 2.9153,
-      "output_guard": 0.0007,
-      "total": 3.599
+      "route_memory": 0.001,
+      "retrieve": 0.7155,
+      "generate": 2.9402,
+      "output_guard": 0.0017,
+      "total": 3.6724
     },
     "tokens": {
-      "input": 1637,
-      "output": 51,
+      "input": 1656,
+      "output": 42,
       "context": 1277
     },
     "cache": "",
     "variant": "jinja2_optimized",
-    "grounding": 0.608,
+    "grounding": 0.801,
     "context_texts": [
       "42\nespecially accounts of Multi-level Marketing (MLM) companies.\nExplanation : The bank shall subject high-risk accounts to more intensified monitorin g .\nExplanation : Cases where a large number of cheque books are sought by the company\nand / or multiple small deposits (generally in cash) across the country in one bank\naccount and / or where a large number of cheques are issued bearing similar amounts\n/ dates, shall be immediately reported to RBI and other appropriate authorities such as\nFIU-IND.\n42. Updation / Periodic Updation of KYC\n(1) The bank shall adopt a risk-based approach for periodic updation of KYC ensuring\nthat it keeps the information or data collected under CDD is kept up-to-date and\nrelevant, particularly where there is high risk. However, the bank shall carry out periodic\nupdation at least once in every two years for high-risk customers, once in every eight\nyears for medium risk customers and once in every 10 years for low-risk customers\nfrom the date of opening of the account / last KYC updation. The bank shall document\nits policy in this regard as part of the bank\u2019s internal KYC policy duly approved\nby the Board of Directors of bank or any committee of the Board to which power has been\ndelegated.\n(2) Notwithstanding the provisions given above, in respect of an individual customer\nwho is categorised as low-risk, the bank shall allow all transactions and ensure the",
       "23\nChapter IV \u2013 Risk Management\n20. For risk management, the bank shall have a risk-based approach which includes\nthe following:\n(1) The bank shall categorise customers into low, medium, and high-risk categories,\nbased on its assessment and risk perception.\n(2) The bank may lay down broad principles for the risk-categorisation of customers.\n(3) The bank shall undertake risk categorisation based on parameters such as the\ncustomer\u2019s identity, social / financial status, nature of business activity, and information\nabout the customer\u2019s business and its location, geographical risk covering customers\nas well as transactions, type of products / services offered, delivery channel used for\ndelivery of products / services, types of transactions undertaken such as cash, cheque\n/ monetary instruments, wire transfers, forex transactions, etc. The bank may also\nfactor in the ability to confirm identity documents through online or other services\noffered by issuing authorities, while considering customer\u2019s identity.\n(4) The bank shall keep the risk categorisation of a customer and the specific reasons\nfor such categorisation confidential and shall not reveal this information to the customer\nto avoid tipping off.\nProvided that the bank collects various other non-intrusive information from different\ncategories of customers relating to the perceived risk, and specifies the same in the\nKYC policy.\nExplanation : The bank may also use the FATF Public Statement, the reports and\nguidance notes on KYC / AML issued by the Indian Banks Association (IBA), and other\nagencies, etc., in its risk assessment.",
@@ -395,14 +396,14 @@
     "timings": {
       "dos": 0.0,
       "input_guard": 0.0001,
-      "route_memory": 0.0012,
-      "retrieve": 0.5187,
-      "generate": 1.9995,
-      "output_guard": 0.0004,
-      "total": 2.5337
+      "route_memory": 0.0014,
+      "retrieve": 0.5517,
+      "generate": 2.2433,
+      "output_guard": 0.0005,
+      "total": 2.8174
     },
     "tokens": {
-      "input": 1272,
+      "input": 1291,
       "output": 30,
       "context": 880
     },
@@ -453,14 +454,14 @@
     "timings": {
       "dos": 0.0,
       "input_guard": 0.0001,
-      "route_memory": 0.0014,
-      "retrieve": 0.6716,
-      "generate": 1.998,
+      "route_memory": 0.0015,
+      "retrieve": 0.7395,
+      "generate": 2.2187,
       "output_guard": 0.0,
-      "total": 2.6891
+      "total": 2.9787
     },
     "tokens": {
-      "input": 1820,
+      "input": 1839,
       "output": 16,
       "context": 1392
     },

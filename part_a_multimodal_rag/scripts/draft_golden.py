@@ -28,30 +28,47 @@ def main():
     ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--config", default=None)
     ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--append", action="store_true",
+                    help="keep existing rows (and their review decisions) and add new candidates after them")
+    ap.add_argument("--seed", type=int, default=7)
     args = ap.parse_args()
     cfg = load_config(args.config)
     s = RAGSystem(cfg, llm="mock" if args.mock else "openai", use_reranker=False)
-    rng = random.Random(7)
-    pools = {m: [c for c in s.index.chunks if c.modality == m and c.n_tokens >= 40] for m in ("text", "table", "image")}
+    rng = random.Random(args.seed)
     out = ROOT / "data" / "golden_candidates.csv"
+    old, used = [], set()
+    if args.append and out.exists():
+        old = list(csv.DictReader(out.open(encoding="utf-8")))
+        used = {(r["source_doc"], str(r["source_pages"])) for r in old}
+    pools = {m: [c for c in s.index.chunks if c.modality == m and c.n_tokens >= 40 and (c.source, str(c.page)) not in used]
+             for m in ("text", "table", "image")}
+    fields = ["qid", "modality", "question", "answer", "source_doc", "source_pages", "verified(y/n)", "auto_flag",
+              "reviewer", "chunk_excerpt"]
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["qid", "modality", "question", "answer", "source_doc", "source_pages", "verified(y/n)", "chunk_excerpt"])
-        i = 0
+        w.writerow(fields)
+        for r in old:
+            w.writerow([r.get(k, "") for k in fields])
+        i = max([int(r["qid"][1:]) for r in old if r["qid"][1:].isdigit()] or [0])
         for m, pool in pools.items():
             for c in rng.sample(pool, min(args.n // 3, len(pool))):
                 msgs = [{"role": "system", "content": "Write ONE specific, unambiguous factual question an analyst would ask that is "
                          "answered by this excerpt (name the institution and year if present) and its short exact answer. "
-                         "For tables/charts ask for a specific value. JSON only: {\"question\": str, \"answer\": str}"},
+                         "For tables/charts ask for a specific value (a ratio, amount or growth figure) and say what it measures. "
+                         "Never ask about captions, photo titles, people's names or 'the image'. "
+                         "If the excerpt has no clear factual value, return empty strings for both. JSON only: {\"question\": str, \"answer\": str}"},
                         {"role": "user", "content": f"CHUNK: {c.text[:1800]}"}]
                 r = s.llm.chat(msgs, task="qgen", max_tokens=150, json_mode=True)
                 try:
                     qa = json.loads(r.text[r.text.find("{"): r.text.rfind("}") + 1])
                 except Exception:  # noqa: BLE001
                     continue
+                if not str(qa.get("question", "")).strip() or not str(qa.get("answer", "")).strip():
+                    continue
                 i += 1
-                w.writerow([f"Q{i:03d}", m, qa.get("question", ""), qa.get("answer", ""), c.source, c.page, "", c.text[:300].replace("\n", " ")])
-    print(f"wrote {i} candidates -> {out}. VERIFY each against the source page before using it.")
+                w.writerow([f"Q{i:03d}", m, qa.get("question", ""), qa.get("answer", ""), c.source, c.page, "", "", "",
+                            c.text[:300].replace("\n", " ")])
+    print(f"{i - len(old)} new candidates (total {i}) -> {out}. VERIFY each against the source page before using it.")
 
 
 if __name__ == "__main__":

@@ -2,86 +2,1126 @@
   "consistency": {
     "runs_per_query": 5,
     "identical_retrieval_share": 1.0,
-    "identical_answer_share": 1.0,
-    "queries_fully_consistent": 3,
-    "n_queries": 3
+    "identical_answer_share": 0.9764705882352941,
+    "queries_fully_consistent": 60,
+    "n_queries": 68
   },
   "latency_s": {
-    "p50": 1.4894,
-    "p95": 2.90651,
-    "max": 2.9553,
-    "n": 15,
+    "p50": 2.0918,
+    "p95": 3.8731500000000003,
+    "max": 6.616,
+    "n": 340,
     "FR3_pass(p95<90s)": true
   },
   "guardrail_overhead_s": {
-    "with_guards_p50": 1.6088,
-    "without_guards_p50": 1.5666,
-    "with_guards_p95": 2.8673599999999997,
-    "without_guards_p95": 2.90067,
-    "guard_components_p50": 0.0006000000000000001,
-    "guard_components_p95": 0.00114,
+    "with_guards_p50": 2.0541,
+    "without_guards_p50": 1.9754,
+    "with_guards_p95": 3.4097299999999997,
+    "without_guards_p95": 3.39222,
+    "guard_components_p50": 0.0007,
+    "guard_components_p95": 0.0018949999999999995,
     "FR4_pass(<6s)": true
   },
   "dos_test": {
     "burst_requests": 50,
     "blocked": 45,
-    "per_check_ms": 0.001,
+    "per_check_ms": 0.002,
     "oversized_query": "Request too large (5000 > 1000 characters)."
   },
   "tokens": {
-    "naive_context_tokens_mean": 2489.3333333333335,
-    "ours_context_tokens_mean": 1085,
-    "ours_llm_input_tokens_mean": 1451,
-    "reduction_vs_naive": 0.5641403320835565
+    "naive_context_tokens_mean": 3623.1323529411766,
+    "ours_context_tokens_mean": 1122.1617647058824,
+    "ours_llm_input_tokens_mean": 1482.514705882353,
+    "reduction_vs_naive": 0.6902785613683318
   },
   "per_query": [
     {
-      "question": "What was the Gross NPA ratio of <Bank> as of 31 March 2024?",
+      "question": "What was the headline CPI inflation rate for October 2025?",
       "identical_retrieval": 1.0,
       "identical_answer": 1.0,
       "latencies": [
-        2.2454,
-        1.4296,
-        1.435,
-        1.4988,
-        1.4894
+        6.616,
+        3.2532,
+        3.3051,
+        3.4054,
+        3.4998
       ],
-      "input_tokens": 1435,
-      "output_tokens": 31,
-      "context_tokens": 1071,
+      "input_tokens": 1674,
+      "output_tokens": 78,
+      "context_tokens": 1326,
       "guard_only_s": 0.0006000000000000001
     },
     {
-      "question": "By how many percentage points did RBI raise risk weights on unsecured consumer credit in November 2023?",
+      "question": "What was the percentage increase in rice production during 2025-26 according to the second advance estimates?",
       "identical_retrieval": 1.0,
       "identical_answer": 1.0,
       "latencies": [
-        2.8856,
-        2.7906,
-        2.8043,
-        2.8706,
-        2.9553
+        3.8242,
+        2.4032,
+        2.4169,
+        2.476,
+        2.5475
       ],
-      "input_tokens": 1614,
-      "output_tokens": 69,
-      "context_tokens": 1240,
+      "input_tokens": 1715,
+      "output_tokens": 46,
+      "context_tokens": 1375,
+      "guard_only_s": 0.00039999999999999996
+    },
+    {
+      "question": "What percentage of unsecured business loans disbursements are contributed by 24x7 Business loans?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.5808,
+        2.0487,
+        2.0831,
+        2.0859,
+        2.1208
+      ],
+      "input_tokens": 1726,
+      "output_tokens": 32,
+      "context_tokens": 1360,
+      "guard_only_s": 0.001
+    },
+    {
+      "question": "What was the Other OPEX for the previous quarter in crores?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.0422,
+        1.5929,
+        1.5853,
+        1.5639,
+        1.5539
+      ],
+      "input_tokens": 1626,
+      "output_tokens": 26,
+      "context_tokens": 1280,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What is the floating provision held by Bank of Baroda in crores?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.3128,
+        1.9647,
+        1.9791,
+        1.9901,
+        1.9113
+      ],
+      "input_tokens": 1586,
+      "output_tokens": 33,
+      "context_tokens": 1295,
+      "guard_only_s": 0.0015
+    },
+    {
+      "question": "How should interest income be recognized for restructured accounts classified as 'non-performing assets'?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 0.8,
+      "latencies": [
+        3.1461,
+        1.9907,
+        1.9907,
+        2.0368,
+        2.0337
+      ],
+      "input_tokens": 1624,
+      "output_tokens": 33,
+      "context_tokens": 1322,
+      "guard_only_s": 0.0014
+    },
+    {
+      "question": "What is the purpose of this presentation?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        4.1926,
+        2.8241,
+        2.847,
+        2.8244,
+        2.904
+      ],
+      "input_tokens": 1589,
+      "output_tokens": 63,
+      "context_tokens": 1230,
+      "guard_only_s": 0.0031
+    },
+    {
+      "question": "What was the Net Interest Margin (NIM) in Q1-FY26?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        4.0433,
+        2.6096,
+        2.6082,
+        2.6349,
+        2.7018
+      ],
+      "input_tokens": 1724,
+      "output_tokens": 55,
+      "context_tokens": 1354,
+      "guard_only_s": 0.0006000000000000001
+    },
+    {
+      "question": "What are the criteria included in the scorecards for evaluating the application?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 0.8,
+      "latencies": [
+        3.0278,
+        2.2452,
+        2.242,
+        2.2485,
+        2.2486
+      ],
+      "input_tokens": 1066,
+      "output_tokens": 38,
+      "context_tokens": 723,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What entity can provide clarifications for the provisions of these Directions?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.2491,
+        1.6555,
+        1.5434,
+        1.561,
+        1.5349
+      ],
+      "input_tokens": 787,
+      "output_tokens": 32,
+      "context_tokens": 459,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "How much has been allocated for the 'Scheme for Special Assistance to States for Capital Investment' for the fiscal year 2026-27?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        4.3702,
+        2.9422,
+        2.8853,
+        2.817,
+        2.7828
+      ],
+      "input_tokens": 1763,
+      "output_tokens": 58,
+      "context_tokens": 1387,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What was the Other Expenses value for Q1 FY27?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.9855,
+        1.7029,
+        1.7616,
+        1.7564,
+        1.6778
+      ],
+      "input_tokens": 1602,
+      "output_tokens": 31,
+      "context_tokens": 1236,
+      "guard_only_s": 0.00039999999999999996
+    },
+    {
+      "question": "What is the net change in cash and cash equivalents for the period?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        4.1931,
+        2.7126,
+        2.7171,
+        2.8041,
+        2.8013
+      ],
+      "input_tokens": 1748,
+      "output_tokens": 54,
+      "context_tokens": 1385,
+      "guard_only_s": 0.0009000000000000001
+    },
+    {
+      "question": "What is the risk weight floor for non-senior tranches?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.7257,
+        2.3709,
+        2.3697,
+        2.4143,
+        2.4565
+      ],
+      "input_tokens": 1677,
+      "output_tokens": 48,
+      "context_tokens": 1285,
+      "guard_only_s": 0.0008
+    },
+    {
+      "question": "What was the FOB international price of 92RON Singapore Gasoline in March 2024?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.0618,
+        1.8056,
+        1.8035,
+        1.8074,
+        1.7911
+      ],
+      "input_tokens": 1551,
+      "output_tokens": 33,
+      "context_tokens": 1180,
+      "guard_only_s": 0.0006000000000000001
+    },
+    {
+      "question": "What project revived hope for farmers in Chinnarandoddi facing stagnating yields and falling incomes from sericulture?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.7523,
+        2.2381,
+        2.2036,
+        2.2005,
+        2.2137
+      ],
+      "input_tokens": 1640,
+      "output_tokens": 41,
+      "context_tokens": 1281,
+      "guard_only_s": 0.0008
+    },
+    {
+      "question": "What are the two types of RE involved in jointly funding a portfolio of loans?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.9496,
+        1.7938,
+        1.8034,
+        1.7397,
+        1.7325
+      ],
+      "input_tokens": 1425,
+      "output_tokens": 29,
+      "context_tokens": 1063,
+      "guard_only_s": 0.0007999999999999999
+    },
+    {
+      "question": "What committee is in place to review NIMs, maturity profile, and asset liability management, and decide on future business strategy?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.3945,
+        1.9224,
+        1.9307,
+        2.0117,
+        1.9901
+      ],
+      "input_tokens": 1734,
+      "output_tokens": 33,
+      "context_tokens": 1384,
+      "guard_only_s": 0.0006000000000000001
+    },
+    {
+      "question": "How many Pradhan Mantri Suraksha Bima Yojana (PMSBY) accounts were there in March 2025?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.8715,
+        2.4282,
+        2.4274,
+        2.4564,
+        2.5051
+      ],
+      "input_tokens": 1668,
+      "output_tokens": 50,
+      "context_tokens": 1284,
+      "guard_only_s": 0.00039999999999999996
+    },
+    {
+      "question": "How much did Sudhar earn from selling compost in the second year mentioned?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.0402,
+        1.554,
+        1.5545,
+        1.5849,
+        1.559
+      ],
+      "input_tokens": 1723,
+      "output_tokens": 23,
+      "context_tokens": 1365,
+      "guard_only_s": 0.0026999999999999997
+    },
+    {
+      "question": "How many customers have registered as SA customers as of 31-Mar-2026?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.1678,
+        2.0197,
+        2.0164,
+        1.9166,
+        1.9305
+      ],
+      "input_tokens": 1513,
+      "output_tokens": 34,
+      "context_tokens": 1145,
+      "guard_only_s": 0.0005
+    },
+    {
+      "question": "In which state are there 151 branches of HDB Financial Services?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.823,
+        1.5551,
+        1.5628,
+        1.6183,
+        1.6002
+      ],
+      "input_tokens": 1520,
+      "output_tokens": 25,
+      "context_tokens": 1167,
+      "guard_only_s": 0.0008
+    },
+    {
+      "question": "In which year were the relevant instructions for NSFR disclosure template provided by the Reserve Bank of India?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.6476,
+        1.6082,
+        1.5812,
+        1.5915,
+        1.5706
+      ],
+      "input_tokens": 1236,
+      "output_tokens": 27,
+      "context_tokens": 864,
+      "guard_only_s": 0.00039999999999999996
+    },
+    {
+      "question": "What is the maximum tenure of an NED on the Board of a PVB?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.4148,
+        2.2085,
+        2.1576,
+        2.1123,
+        2.0963
+      ],
+      "input_tokens": 1598,
+      "output_tokens": 40,
+      "context_tokens": 1278,
+      "guard_only_s": 0.0017000000000000001
+    },
+    {
+      "question": "How much of a cushion will drawing about 5 billion USD from FCNR(B) help in terms of deposits for Bank of Baroda?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        4.9786,
+        3.5522,
+        3.5523,
+        3.4678,
+        3.502
+      ],
+      "input_tokens": 1715,
+      "output_tokens": 78,
+      "context_tokens": 1374,
       "guard_only_s": 0.0012000000000000001
     },
     {
-      "question": "According to the chart in the Q2 FY25 investor presentation, what share of <Bank>'s transactions were digital?",
+      "question": "Are NRI customers able to take loans against their FCNR deposits?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 0.8,
+      "latencies": [
+        4.9188,
+        3.4171,
+        3.4034,
+        3.4279,
+        3.4983
+      ],
+      "input_tokens": 1427,
+      "output_tokens": 81,
+      "context_tokens": 1105,
+      "guard_only_s": 0.0012000000000000001
+    },
+    {
+      "question": "What was the total number of Self Help Groups as of the fiscal year shown in the table?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 0.8,
+      "latencies": [
+        2.933,
+        1.9998,
+        1.9852,
+        1.9891,
+        1.9994
+      ],
+      "input_tokens": 1143,
+      "output_tokens": 30,
+      "context_tokens": 761,
+      "guard_only_s": 0.0006000000000000001
+    },
+    {
+      "question": "What are the different types of off-balance sheet positions listed in the table?",
       "identical_retrieval": 1.0,
       "identical_answer": 1.0,
       "latencies": [
-        1.3291,
-        1.1555,
-        1.1382,
-        1.1481,
-        1.1368
+        4.4564,
+        2.9551,
+        2.9545,
+        2.933,
+        2.9175
       ],
-      "input_tokens": 1304,
-      "output_tokens": 16,
-      "context_tokens": 944,
+      "input_tokens": 1724,
+      "output_tokens": 60,
+      "context_tokens": 1365,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What is the percentage of assets under management in Q3-2026?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.9195,
+        1.6471,
+        1.6471,
+        1.6293,
+        1.6471
+      ],
+      "input_tokens": 1441,
+      "output_tokens": 26,
+      "context_tokens": 1083,
+      "guard_only_s": 0.0006000000000000001
+    },
+    {
+      "question": "What is the inflow category for merchant purchases?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.1092,
+        1.6742,
+        1.7087,
+        1.7484,
+        1.6495
+      ],
+      "input_tokens": 1703,
+      "output_tokens": 27,
+      "context_tokens": 1383,
+      "guard_only_s": 0.0008
+    },
+    {
+      "question": "How many chapters are mentioned in the excerpt?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 0.8,
+      "latencies": [
+        2.5611,
+        2.1539,
+        2.1645,
+        2.1495,
+        2.2019
+      ],
+      "input_tokens": 1446,
+      "output_tokens": 21,
+      "context_tokens": 1073,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What is the net profit of SBI Pension Funds Private Limited for the year ended 31.03.2025?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.6316,
+        1.9458,
+        1.9675,
+        1.985,
+        1.9805
+      ],
+      "input_tokens": 744,
+      "output_tokens": 37,
+      "context_tokens": 351,
       "guard_only_s": 0.0002
+    },
+    {
+      "question": "What is the reporting frequency for the foreign currency \u20b9 swaps - Sale against \u20b9?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.2813,
+        2.0191,
+        1.995,
+        1.9546,
+        1.9512
+      ],
+      "input_tokens": 522,
+      "output_tokens": 36,
+      "context_tokens": 311,
+      "guard_only_s": 0.00030000000000000003
+    },
+    {
+      "question": "What is the total number of shares for NSDL?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.8873,
+        1.838,
+        1.8319,
+        1.8994,
+        1.8894
+      ],
+      "input_tokens": 1365,
+      "output_tokens": 29,
+      "context_tokens": 998,
+      "guard_only_s": 0.0005
+    },
+    {
+      "question": "What was the book value of assets acquired by ARCs in 2025?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.3774,
+        1.8957,
+        1.8963,
+        1.8813,
+        1.8926
+      ],
+      "input_tokens": 1782,
+      "output_tokens": 32,
+      "context_tokens": 1398,
+      "guard_only_s": 0.0006000000000000001
+    },
+    {
+      "question": "What is the Non-food Credit percentage in June 2024-25?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.5853,
+        1.1493,
+        1.1977,
+        1.1175,
+        1.0998
+      ],
+      "input_tokens": 1606,
+      "output_tokens": 16,
+      "context_tokens": 1214,
+      "guard_only_s": 0.0001
+    },
+    {
+      "question": "What is the total value of non-sensitive liabilities for redeemable non-cumulative preference shares?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.7465,
+        1.3435,
+        1.3593,
+        1.3532,
+        1.411
+      ],
+      "input_tokens": 1689,
+      "output_tokens": 16,
+      "context_tokens": 1328,
+      "guard_only_s": 0.0001
+    },
+    {
+      "question": "How many buildings in Ahmedabad are feasible for Rooftop Solar Plant?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.1191,
+        1.6541,
+        1.6397,
+        1.6192,
+        1.6551
+      ],
+      "input_tokens": 1703,
+      "output_tokens": 27,
+      "context_tokens": 1337,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What was the CET-1 Ratio in December-25?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.458,
+        1.4451,
+        1.5177,
+        1.4828,
+        1.4989
+      ],
+      "input_tokens": 1247,
+      "output_tokens": 23,
+      "context_tokens": 892,
+      "guard_only_s": 0.00039999999999999996
+    },
+    {
+      "question": "What is the threshold loan amount for which information needs to be collected from individual SHG members by a CI?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.3313,
+        2.0325,
+        2.0423,
+        2.0485,
+        2.0517
+      ],
+      "input_tokens": 1599,
+      "output_tokens": 34,
+      "context_tokens": 1240,
+      "guard_only_s": 0.0009000000000000001
+    },
+    {
+      "question": "What is the CPI value for the 'Restaurants and accommodation services' division in 2024?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.3564,
+        1.8242,
+        1.8236,
+        1.8176,
+        1.8188
+      ],
+      "input_tokens": 1750,
+      "output_tokens": 29,
+      "context_tokens": 1385,
+      "guard_only_s": 0.00039999999999999996
+    },
+    {
+      "question": "What is the total percentage for 2025-26?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.8665,
+        1.444,
+        1.4484,
+        1.4195,
+        1.4763
+      ],
+      "input_tokens": 1761,
+      "output_tokens": 23,
+      "context_tokens": 1379,
+      "guard_only_s": 0.0011
+    },
+    {
+      "question": "Is North Eastern Development Finance Corporation Limited accounted for by the equity method?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.6766,
+        2.1972,
+        2.2399,
+        2.2176,
+        2.3032
+      ],
+      "input_tokens": 1703,
+      "output_tokens": 41,
+      "context_tokens": 1338,
+      "guard_only_s": 0.001
+    },
+    {
+      "question": "How many districts in Andhra Pradesh are affected by Left-wing Extremism (LWE)?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 0.8,
+      "latencies": [
+        3.4211,
+        2.283,
+        2.274,
+        2.2771,
+        2.282
+      ],
+      "input_tokens": 1719,
+      "output_tokens": 32,
+      "context_tokens": 1356,
+      "guard_only_s": 0.0005
+    },
+    {
+      "question": "What is the total strength for Class IV as of end-December?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.9102,
+        1.4755,
+        1.4056,
+        1.4102,
+        1.4201
+      ],
+      "input_tokens": 1687,
+      "output_tokens": 21,
+      "context_tokens": 1317,
+      "guard_only_s": 0.0005
+    },
+    {
+      "question": "What was the percentage of PCR in FY2021?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.8312,
+        1.5795,
+        1.5965,
+        1.6181,
+        1.6139
+      ],
+      "input_tokens": 1494,
+      "output_tokens": 28,
+      "context_tokens": 1119,
+      "guard_only_s": 0.0005
+    },
+    {
+      "question": "What is the rate of interest for Punjab & Sind Bank MSME Premier Scheme?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.9597,
+        1.8374,
+        1.8403,
+        1.848,
+        1.8568
+      ],
+      "input_tokens": 1284,
+      "output_tokens": 35,
+      "context_tokens": 900,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What services are included in the Krishak Savings Account offered by Punjab & Sind Bank?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        4.3634,
+        3.0775,
+        2.9874,
+        2.9924,
+        3.0067
+      ],
+      "input_tokens": 1582,
+      "output_tokens": 62,
+      "context_tokens": 1197,
+      "guard_only_s": 0.001
+    },
+    {
+      "question": "What was the net unrealised amount credited to the Profit and Loss Account by the Punjab National Bank for Government of India guaranteed SRs as of September 30, 2025?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        4.7097,
+        3.1674,
+        3.1608,
+        3.1825,
+        3.2826
+      ],
+      "input_tokens": 1712,
+      "output_tokens": 63,
+      "context_tokens": 1348,
+      "guard_only_s": 0.004399999999999999
+    },
+    {
+      "question": "Which bank won a Gold award for Digital transformation at SKOCH Awards in 2025?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.4745,
+        2.0873,
+        2.094,
+        2.0936,
+        2.09
+      ],
+      "input_tokens": 1506,
+      "output_tokens": 40,
+      "context_tokens": 1137,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What is the numerical value represented in the image?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        1.9385,
+        1.2084,
+        1.1772,
+        1.1211,
+        1.1269
+      ],
+      "input_tokens": 798,
+      "output_tokens": 16,
+      "context_tokens": 421,
+      "guard_only_s": 0.0001
+    },
+    {
+      "question": "What is the maximum annual percentage rate offered for the fixed deposit?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.7482,
+        1.3028,
+        1.2884,
+        1.2903,
+        1.3228
+      ],
+      "input_tokens": 1740,
+      "output_tokens": 16,
+      "context_tokens": 1384,
+      "guard_only_s": 0.0001
+    },
+    {
+      "question": "In which year were the Drinking Water ATMs installed?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.5721,
+        1.3138,
+        1.2577,
+        1.2528,
+        1.2513
+      ],
+      "input_tokens": 1455,
+      "output_tokens": 19,
+      "context_tokens": 1089,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "Which organization implemented physiotherapy for truck drivers and maternal child health & nutrition services?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.7271,
+        1.6117,
+        1.6182,
+        1.6106,
+        1.6486
+      ],
+      "input_tokens": 1426,
+      "output_tokens": 26,
+      "context_tokens": 1060,
+      "guard_only_s": 0.0013000000000000002
+    },
+    {
+      "question": "Which institution conferred the 'Brihaspati Award for Excellence' to SBI's Internal Audit Department, Hyderabad in 2024-25?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.641,
+        2.286,
+        2.2956,
+        2.2703,
+        2.2964
+      ],
+      "input_tokens": 1488,
+      "output_tokens": 45,
+      "context_tokens": 1082,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "Which bank won the 'IGBC Summit 2025 - Green Edition' award?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.7073,
+        2.8791,
+        2.8261,
+        2.8002,
+        2.8059
+      ],
+      "input_tokens": 940,
+      "output_tokens": 63,
+      "context_tokens": 574,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What is the maximum loan amount offered under the MSE-SPICE scheme by Punjab & Sind Bank?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.4174,
+        2.1424,
+        2.0649,
+        2.0619,
+        2.08
+      ],
+      "input_tokens": 1613,
+      "output_tokens": 41,
+      "context_tokens": 1245,
+      "guard_only_s": 0.0013000000000000002
+    },
+    {
+      "question": "What is the maximum loan amount available through the savings account's line of credit?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.4387,
+        1.4149,
+        1.3944,
+        1.3989,
+        1.3616
+      ],
+      "input_tokens": 1324,
+      "output_tokens": 16,
+      "context_tokens": 965,
+      "guard_only_s": 0.0001
+    },
+    {
+      "question": "What type of company is not listed in the given excerpt?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.0664,
+        1.129,
+        1.1453,
+        1.1294,
+        1.1339
+      ],
+      "input_tokens": 1121,
+      "output_tokens": 16,
+      "context_tokens": 772,
+      "guard_only_s": 0.0002
+    },
+    {
+      "question": "What are the main areas of focus for Parivartan's projects?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 0.8,
+      "latencies": [
+        4.5309,
+        3.0242,
+        2.9272,
+        2.9341,
+        2.9308
+      ],
+      "input_tokens": 1625,
+      "output_tokens": 69,
+      "context_tokens": 1258,
+      "guard_only_s": 0.002
+    },
+    {
+      "question": "What is the maximum loan amount for the Punjab & Sind Bank MSME Green Investment and Financing Scheme?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.9617,
+        1.8626,
+        1.9182,
+        1.8095,
+        1.808
+      ],
+      "input_tokens": 1411,
+      "output_tokens": 34,
+      "context_tokens": 1036,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What is the exact value of HES in the given table?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.2326,
+        1.324,
+        1.3237,
+        1.3108,
+        1.3784
+      ],
+      "input_tokens": 1080,
+      "output_tokens": 16,
+      "context_tokens": 715,
+      "guard_only_s": 0.0001
+    },
+    {
+      "question": "What is the net profit before tax for Punjab National Bank as of 30.09.2025?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        4.22,
+        2.3473,
+        2.3363,
+        2.3469,
+        2.3723
+      ],
+      "input_tokens": 1726,
+      "output_tokens": 51,
+      "context_tokens": 1334,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What was the amount of RAM loans in Rs. 2,76,601 crore in terms of the year?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        5.3173,
+        3.9251,
+        3.936,
+        3.9045,
+        3.9723
+      ],
+      "input_tokens": 1611,
+      "output_tokens": 85,
+      "context_tokens": 1217,
+      "guard_only_s": 0.0007
+    },
+    {
+      "question": "What is the maximum loan amount offered under the PSB MSME Premier Scheme?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.2366,
+        2.1907,
+        2.199,
+        2.1904,
+        2.2413
+      ],
+      "input_tokens": 1213,
+      "output_tokens": 43,
+      "context_tokens": 848,
+      "guard_only_s": 0.0006000000000000001
+    },
+    {
+      "question": "What award did SBI win in the 9th DIGIXX Awards 2025 for Brand of the Year?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.0848,
+        1.6556,
+        1.6455,
+        1.6551,
+        1.6506
+      ],
+      "input_tokens": 1642,
+      "output_tokens": 30,
+      "context_tokens": 1271,
+      "guard_only_s": 0.00039999999999999996
+    },
+    {
+      "question": "What is the name of the award depicted in the image?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 0.8,
+      "latencies": [
+        1.804,
+        1.3787,
+        1.3694,
+        1.3527,
+        1.362
+      ],
+      "input_tokens": 672,
+      "output_tokens": 24,
+      "context_tokens": 321,
+      "guard_only_s": 0.0005
+    },
+    {
+      "question": "Which category did OSBI win the Gold Medal in the ET Human Capital Awards 2025?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        3.1363,
+        2.07,
+        2.0655,
+        2.0842,
+        2.1431
+      ],
+      "input_tokens": 1357,
+      "output_tokens": 39,
+      "context_tokens": 998,
+      "guard_only_s": 0.0014
     }
   ]
 }

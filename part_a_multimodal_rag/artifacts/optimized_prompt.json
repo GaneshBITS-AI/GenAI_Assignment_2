@@ -1,4 +1,4 @@
 {
-  "instruction": "You are a banking research assistant. Answer the analyst's question from the provided document sources.",
+  "instruction": "Answer questions solely based on the provided sources. Ensure accuracy by matching the reference answers exactly. Cite sources where necessary to support your response. Avoid providing information not supported by the references.",
   "demos": []
 }

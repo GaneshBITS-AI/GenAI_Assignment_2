@@ -2,128 +2,126 @@
   "table": {
     "Text-only dense (baseline)": {
       "all": {
-        "recall@1": 0,
-        "recall@3": 0,
-        "recall@5": 0,
-        "recall@10": 0,
-        "mrr": 0.0
+        "recall@1": 0.35294117647058826,
+        "recall@3": 0.45588235294117646,
+        "recall@5": 0.5147058823529411,
+        "recall@10": 0.5588235294117647,
+        "mrr": 0.4284323783674995
       },
       "text": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.6923076923076923,
+        "mrr": 0.6093876899872375
       },
       "table": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.15,
+        "mrr": 0.13946608946608946
       },
       "image": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.6363636363636364,
+        "mrr": 0.4772727272727273
       }
     },
     "Dense, all modalities": {
       "all": {
-        "recall@1": 0,
-        "recall@3": 0,
-        "recall@5": 0,
-        "recall@10": 0,
-        "mrr": 0.0
+        "recall@1": 0.5,
+        "recall@3": 0.6176470588235294,
+        "recall@5": 0.6911764705882353,
+        "recall@10": 0.7058823529411765,
+        "mrr": 0.5729866946778711
       },
       "text": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.6923076923076923,
+        "mrr": 0.6069139194139194
       },
       "table": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.55,
+        "mrr": 0.3675
       },
       "image": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.8181818181818182,
+        "mrr": 0.7196969696969697
       }
     },
     "Hybrid dense+BM25 (RRF)": {
       "all": {
-        "recall@1": 0,
-        "recall@3": 0,
-        "recall@5": 0,
-        "recall@10": 0,
-        "mrr": 0.0
+        "recall@1": 0.47058823529411764,
+        "recall@3": 0.6470588235294118,
+        "recall@5": 0.75,
+        "recall@10": 0.7647058823529411,
+        "mrr": 0.5758242022299116
       },
       "text": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.8076923076923077,
+        "mrr": 0.6572838109602815
       },
       "table": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.65,
+        "mrr": 0.41833333333333333
       },
       "image": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.7727272727272727,
+        "mrr": 0.6227272727272727
       }
     },
     "Multimodal + metadata routing": {
       "all": {
-        "recall@1": 0,
-        "recall@3": 0,
-        "recall@5": 0,
-        "recall@10": 0,
-        "mrr": 0.0
+        "recall@1": 0.38235294117647056,
+        "recall@3": 0.6911764705882353,
+        "recall@5": 0.7647058823529411,
+        "recall@10": 0.8382352941176471,
+        "mrr": 0.5478269816698609
       },
       "text": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.8076923076923077,
+        "mrr": 0.5369601889338731
       },
       "table": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.7,
+        "mrr": 0.5492857142857143
       },
       "image": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.7727272727272727,
+        "mrr": 0.5593434343434344
       }
     },
     "Multimodal + metadata + rerank": {
       "all": {
-        "recall@1": 0,
-        "recall@3": 0,
-        "recall@5": 0,
-        "recall@10": 0,
-        "mrr": 0.0
+        "recall@1": 0.6323529411764706,
+        "recall@3": 0.7941176470588235,
+        "recall@5": 0.8235294117647058,
+        "recall@10": 0.8676470588235294,
+        "mrr": 0.715587598675834
       },
       "text": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.8461538461538461,
+        "mrr": 0.7493756243756243
       },
       "table": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.8,
+        "mrr": 0.7416666666666667
       },
       "image": {
-        "recall@5": 0,
-        "mrr": 0.0
+        "recall@5": 0.8181818181818182,
+        "mrr": 0.6519480519480519
       }
     }
   },
   "examples": [
     {
-      "question": "What was the Gross NPA ratio of <Bank> as of 31 March 2024?",
-      "gold": "<Bank>_Annual_Report_2023-24.pdf p.[45]",
+      "question": "What was the total number of Self Help Groups as of the fiscal year shown in the table?",
+      "gold": "RBI_Trend_Progress_Banking_2024-25_AppIV13_Microfinance.pdf p.[1]",
       "text_only_top3": [
-        "Axis_Bank_Annual_Report_2024-25_Statutory_Reports.pdf p.35 (text)",
-        "RBI_Trend_Progress_Banking_2024-25_Ch4_Commercial_Banks.pdf p.15 (text)",
-        "RBI_Annual_Report_2025-26_12_RBI_Accounts.pdf p.21 (text)"
+        "RBI_Master_Direction_Credit_Information_Reporting_2025.pdf p.10 (text)",
+        "RBI_Master_Direction_Credit_Information_Reporting_2025.pdf p.9 (text)",
+        "Axis_Bank_Annual_Report_2024-25_Statutory_Reports.pdf p.21 (text)"
       ],
       "multimodal_top3": [
-        "Axis_Bank_Annual_Report_2024-25_Statutory_Reports.pdf p.35 (text)",
-        "RBI_Trend_Progress_Banking_2024-25_Ch5_Cooperative_Banks.pdf p.10 (text)",
-        "IDBI_Bank_Pillar3_Disclosures_Sep2025.pdf p.15 (table)"
+        "RBI_Trend_Progress_Banking_2024-25_AppIV13_Microfinance.pdf p.1 (table)",
+        "RBI_Trend_Progress_Banking_2024-25_Ch4_Commercial_Banks.pdf p.17 (table)",
+        "Axis_Bank_Annual_Report_2024-25_Statutory_Reports.pdf p.110 (table)"
       ],
       "route": {
-        "topics": [
-          "asset_quality"
-        ],
+        "topics": [],
         "doc_types": [],
         "modality_intent": "table",
         "institutions": [],
@@ -131,30 +129,66 @@
       }
     },
     {
-      "question": "According to the chart in the Q2 FY25 investor presentation, what share of <Bank>'s transactions were digital?",
-      "gold": "<Bank>_Investor_Presentation_Q2FY25.pptx p.[9]",
+      "question": "What are the different types of off-balance sheet positions listed in the table?",
+      "gold": "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.[156]",
       "text_only_top3": [
-        "SBI_Analyst_Presentation_Q4FY25.pdf p.46 (text)",
-        "SBI_Analyst_Presentation_Q4FY26.pdf p.36 (text)",
-        "Punjab_Sind_Bank_Investor_Presentation_Q3FY26.pdf p.39 (text)"
+        "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.157 (text)",
+        "RBI_Master_Direction_Capital_Market_Risk_2026.pdf p.16 (text)",
+        "IDBI_Bank_Pillar3_Disclosures_Sep2025.pdf p.43 (text)"
       ],
       "multimodal_top3": [
-        "SBI_Analyst_Presentation_Q4FY25.pdf p.46 (text)",
-        "SBI_Analyst_Presentation_Q4FY25.pdf p.50 (text)",
-        "Axis_Bank_Press_Release_Investor_Presentation_Q3FY26.pdf p.5 (text)"
+        "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.157 (table)",
+        "IDBI_Bank_Pillar3_Disclosures_Sep2025.pdf p.46 (table)",
+        "IDBI_Bank_Pillar3_Disclosures_Sep2025.pdf p.41 (table)"
       ],
       "route": {
-        "topics": [
-          "digital_banking"
-        ],
-        "doc_types": [
-          "financial_results"
-        ],
-        "modality_intent": "image",
+        "topics": [],
+        "doc_types": [],
+        "modality_intent": "table",
         "institutions": [],
-        "fiscal_years": [
-          "FY25"
-        ]
+        "fiscal_years": []
+      }
+    },
+    {
+      "question": "What is the percentage of assets under management in Q3-2026?",
+      "gold": "ICICI_Bank_Investor_Presentation_Q3FY26.pdf p.[56]",
+      "text_only_top3": [
+        "RBI_Trend_Progress_Banking_2024-25_Ch2_Global_Banking.pdf p.12 (text)",
+        "SBI_Annual_Report_2024-25_Directors_Report.pdf p.85 (text)",
+        "Axis_Bank_Annual_Report_2024-25_Statutory_Reports.pdf p.36 (text)"
+      ],
+      "multimodal_top3": [
+        "ICICI_Bank_Investor_Presentation_Q3FY26.pdf p.56 (table)",
+        "ICICI_Bank_Investor_Presentation_Q3FY26.pdf p.5 (text)",
+        "Axis_Bank_Annual_Report_2024-25_Business_Performance_Review.pdf p.21 (table)"
+      ],
+      "route": {
+        "topics": [],
+        "doc_types": [],
+        "modality_intent": "table",
+        "institutions": [],
+        "fiscal_years": []
+      }
+    },
+    {
+      "question": "What is the inflow category for merchant purchases?",
+      "gold": "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.[111]",
+      "text_only_top3": [
+        "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.62 (text)",
+        "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.36 (text)",
+        "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.73 (text)"
+      ],
+      "multimodal_top3": [
+        "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.167 (table)",
+        "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.111 (table)",
+        "RBI_Master_Direction_Asset_Liability_Management_2025.pdf p.129 (table)"
+      ],
+      "route": {
+        "topics": [],
+        "doc_types": [],
+        "modality_intent": "table",
+        "institutions": [],
+        "fiscal_years": []
       }
     }
   ]

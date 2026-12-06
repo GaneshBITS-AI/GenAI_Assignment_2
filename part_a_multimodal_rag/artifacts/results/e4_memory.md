@@ -26,7 +26,7 @@ Design: short-term memory keeps the last 3 turns per session; follow-ups are det
   - sources: []
 - **User:** And what about low-risk customers?
   - rewritten: `what about low-risk customers for often high-risk customers?` | route: {'topics': [], 'doc_types': [], 'modality_intent': None, 'institutions': [], 'fiscal_years': []}
-  - **Assistant:** For low-risk customers, banks are required to update KYC at least once every two years [S1]. This periodic updation policy does not specify a different frequency for high-risk customers, focusing instead on more intensive monitoring for them [S1].
+  - **Assistant:** For low-risk customers, banks are required to update KYC at least once every two years. However, for high-risk customers, banks must update KYC at least once every eight years [S1].
   - sources: ['RBI_Master_Direction_Know_Your_Customer_2025.pdf p.42 (text)']
 ### Session M3
 - **User:** What was Axis Bank's capital adequacy ratio in FY 2024-25 according to its annual report?

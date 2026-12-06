@@ -5,24 +5,24 @@
 | Metric | Value |
 |---|---|
 | Identical retrieved items (share) | 1.000 |
-| Identical answers (share) | 1.000 |
-| Queries with all runs identical | 3/3 |
+| Identical answers (share) | 0.976 |
+| Queries with all runs identical | 60/68 |
 
 ### FR3 End-to-end latency over all golden queries x runs
 
 | P50 (s) | P95 (s) | Max (s) | n | P95 < 90 s |
 |---|---|---|---|---|
-| 1.489 | 2.907 | 2.955 | 15 | True |
+| 2.092 | 3.873 | 6.616 | 340 | True |
 
 ### FR4 DoS + guardrail overhead
 
 |  | P50 (s) | P95 (s) |
 |---|---|---|
-| Query with guards | 1.609 | 2.867 |
-| Query without guards | 1.567 | 2.901 |
-| Guard components only | 0.001 | 0.001 |
+| Query with guards | 2.054 | 3.410 |
+| Query without guards | 1.975 | 3.392 |
+| Guard components only | 0.001 | 0.002 |
 
-DoS burst: 45/50 requests blocked; 0.001 ms per check; oversized query -> 'Request too large (5000 > 1000 characters).'. FR4 pass: True
+DoS burst: 45/50 requests blocked; 0.002 ms per check; oversized query -> 'Request too large (5000 > 1000 characters).'. FR4 pass: True
 
 
 ### NFR2 Token consumption vs naive baseline
@@ -31,8 +31,8 @@ Naive baseline = whole pages of the top-3 pages from plain dense search (all ele
 
 | Design | Mean context tokens / query |
 |---|---|
-| Naive (whole pages, images as pixels) | 2489.333 |
-| Ours (OCR + ontology filter + top-k budget) | 1085 |
-| Reduction | 56.4% |
+| Naive (whole pages, images as pixels) | 3623.132 |
+| Ours (OCR + ontology filter + top-k budget) | 1122.162 |
+| Reduction | 69.0% |
 
-Our mean total LLM input tokens per query (prompt + context): 1451
+Our mean total LLM input tokens per query (prompt + context): 1483

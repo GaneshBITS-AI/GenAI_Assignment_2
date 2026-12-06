@@ -84,6 +84,33 @@ def split_golden(rows, seed=42):
     return dev, test
 
 
+
+def golden_checked(cfg, args):
+    """Load the golden set and stop if it cannot give meaningful scores (template rows, too few, missing files)."""
+    rows = load_golden(cfg.path("golden"))
+    corpus = cfg.path("corpus_dir")
+    names = {p.name for p in Path(corpus).rglob("*")} if Path(corpus).exists() else set()
+    bad = [r["qid"] for r in rows if "<" in r["question"] or "<" in r["source_doc"]]
+    missing = sorted({r["source_doc"] for r in rows if names and r["source_doc"] not in names})
+    per = defaultdict(int)
+    for r in rows:
+        per[r["modality"]] += 1
+    problems = []
+    if bad:
+        problems.append(f"{len(bad)} template/placeholder rows ({', '.join(bad[:5])})")
+    if missing:
+        problems.append(f"{len(missing)} source files not in the corpus ({', '.join(missing[:3])})")
+    if len(rows) < 30 or any(per.get(m, 0) < 10 for m in ("text", "table", "image")):
+        problems.append(f"{len(rows)} questions {dict(per)}; the brief needs >= 30 with >= 10 per modality")
+    if problems:
+        msg = "Golden set not ready: " + "; ".join(problems) + ". Build it with the 'Golden set' cells in the notebook."
+        if getattr(args, "allow_small_golden", False) or args.mock:
+            print("WARNING:", msg)
+        else:
+            sys.exit(msg + "  (override with --allow-small-golden for a smoke test)")
+    return rows
+
+
 # ============================================================================== E1
 def cmd_ingest(cfg, args):
     from mmrag.ingest import build_index, chunk_corpus, inventory, parse_corpus
@@ -126,7 +153,7 @@ def cmd_e2(cfg, args):
     from mmrag.ingest import build_index, chunk_corpus
     from mmrag.ontology import Ontology
     from mmrag.retriever import HybridRetriever
-    golden = load_golden(cfg.path("golden"))
+    golden = golden_checked(cfg, args)
     configs = [
         ("fixed-256 + bge-small", {"chunking.strategy": "fixed", "chunking.max_tokens": 256, "chunking.contextual_header": False}, "BAAI/bge-small-en-v1.5"),
         ("structure-320 + bge-small", {"chunking.strategy": "structure", "chunking.max_tokens": 320}, "BAAI/bge-small-en-v1.5"),
@@ -161,7 +188,7 @@ def cmd_e2(cfg, args):
 # ============================================================================== E3
 def cmd_e3(cfg, args):
     s = system(cfg, args)
-    golden = load_golden(cfg.path("golden"))
+    golden = golden_checked(cfg, args)
     from mmrag.retriever import HybridRetriever
     modes = [("Text-only dense (baseline)", "text_only", None), ("Dense, all modalities", "dense", None),
              ("Hybrid dense+BM25 (RRF)", "hybrid_no_meta", None), ("Multimodal + metadata routing", "multimodal", None),
@@ -237,7 +264,7 @@ def run_golden(s, golden, variant=None, use_judge=False, k=5):
 
 def cmd_e5(cfg, args):
     s = system(cfg, args)
-    golden = load_golden(cfg.path("golden"))
+    golden = golden_checked(cfg, args)
     rows = run_golden(s, golden, use_judge=True)
     def agg(rs):
         return {"n": len(rs), "recall@5": statistics.mean(r["recall@5"] for r in rs), "mrr": statistics.mean(r["mrr"] for r in rs),
@@ -312,7 +339,7 @@ def cmd_e5(cfg, args):
 # ============================================================================== E6
 def cmd_e6(cfg, args):
     s = system(cfg, args)
-    golden = load_golden(cfg.path("golden"))
+    golden = golden_checked(cfg, args)
     qs = [g["question"] for g in golden]
     # consistency (cache OFF so we measure true determinism)
     cons = []
@@ -387,7 +414,7 @@ def cmd_e6(cfg, args):
 # ============================================================================== E7
 def cmd_e7(cfg, args):
     s = system(cfg, args)
-    golden = load_golden(cfg.path("golden"))
+    golden = golden_checked(cfg, args)
     _, test = split_golden(golden)
     variants = ["zero_shot", "fstring", "three_shot", "jinja2", "create", "react", "jinja2_optimized"]
     from mmrag.pipeline import RAGSystem  # noqa: F401
@@ -445,7 +472,7 @@ def cmd_e7(cfg, args):
 def cmd_e8(cfg, args):
     from mmrag.optimizer import PromptOptimizer
     s = system(cfg, args)
-    dev, test = split_golden(load_golden(cfg.path("golden")))
+    dev, test = split_golden(golden_checked(cfg, args))
     opt = PromptOptimizer(s, dev, test, RES_DIR / "e8_optimizer_log.json")
     out = opt.run(args.iterations)
     rows = [[e["iteration"], e["change"], "yes" if e["accepted"] else "no", e["quality"], e["avg_input_tokens"], e["score"],
@@ -527,6 +554,7 @@ def main():
     ap.add_argument("--iterations", type=int, default=4)
     ap.add_argument("--n-synth", type=int, default=30)
     ap.add_argument("--judge", action="store_true")
+    ap.add_argument("--allow-small-golden", action="store_true", help="run E2/E3/E5-E8 even if the golden set is incomplete")
     ap.add_argument("--chat", action="store_true")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                     help="override a config value, e.g. --set paths.corpus_dir=/content/corpus --set parsing.ocr_passes=1")
