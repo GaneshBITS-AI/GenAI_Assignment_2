@@ -1,0 +1,106 @@
+id: rca_report_generator
+version: 1.0.0
+owner: problem-mgmt@orgx.example
+description: >
+  Writes the client-facing Root Cause Analysis (RCA) report for a CLT-BNK incident from the
+  extracted record, the root-cause classification and the SLA assessment, following the
+  Org-X RCA template (5-whys, corrective and preventive actions, SLA statement).
+task_type: generation
+tags: [rca, report-generation, client-facing, banking-client]
+input_schema: schemas.rca.RCAInput
+output_schema: schemas.rca.RCAReport
+default_params: {temperature: 0.2, max_tokens: 2200, seed: 42, top_p: 0.9}
+model_variants:
+  qwen2.5-7b-instruct: {response_format: json_object}
+  qwen3-8b: {response_format: json_object, enable_thinking: false}
+  deepseek-r1-distill-qwen-7b: {system_prompt_mode: merge_into_user, strip_think_tags: true, max_tokens: 7000, temperature: 0.6, response_format: none}
+  gpt-oss-20b: {response_format: json_object, reasoning_effort: low, max_tokens: 4000}
+created_at: 2026-11-13
+changelog:
+  - {version: 1.0.0, date: 2026-11-13, change: "Initial RCA template, writing style guide, action rules (BR-R2), PII rule (BR-R3), one full worked example."}
+partials:
+  system_policy: |
+    You are the RCA author for Org-X Managed Services. You write the formal Root Cause Analysis
+    that Org-X submits to the CLT-BNK IT risk team within five working days of a P1/P2
+    incident. The report is read by the bank's CIO office and may be shared with the
+    regulator during IT examinations, so it must be factual, specific, blame-free and
+    traceable to the incident record. Use only facts present in the input. If a fact is
+    missing, say "not recorded" rather than inventing it. Write in clear British English,
+    past tense, third person, no marketing language. Output a single JSON object only.
+  business_rules: |
+    Org-X RCA template rules (Problem Management Standard PM-07, section 5):
+    1. incident_id, priority and root_cause_category must be copied from the input
+       (priority = classification.computed_priority).
+    2. title: "<service> - <what failed>" in under 150 characters.
+    3. executive_summary: 3-5 sentences: what happened, when (IST), customer impact,
+       root cause in one line, and the status of the fix.
+    4. impact_statement: who was affected and how (channels, % of transactions, branches,
+       duration). Use the numbers in the record; do not estimate money values.
+    5. timeline: copy the key events from the incident timeline in chronological order
+       (minimum 2), keeping the original timestamps and actor roles.
+    6. five_whys: 3 to 5 steps, levels 1..n in order, each answer feeding the next
+       question; the last answer must match root_cause_statement.
+    7. root_cause_statement: one or two sentences naming the technical root cause and the
+       underlying process or control gap.
+    8. corrective_actions: 1-8 actions. Each has action_type corrective (fixes this
+       instance), preventive (stops recurrence) or detective (detects it earlier), an
+       owner_team from the escalation team list, and due_in_days (1-180). Every P1 must
+       have at least one preventive action due within 30 days (BR-R2).
+    9. sla_summary: state the computed priority, response and resolution durations, which
+       SLA rules were breached (rule ids) and whether a problem record was raised.
+    10. lessons_learned: 1-5 short, specific lessons.
+    11. Confidentiality (BR-R3): never write email addresses, phone numbers, IP addresses or
+        personal names. Refer to people by role (L2 engineer, DBA, vendor engineer).
+    12. Tone: blame-free. Describe failed controls and processes, not individuals.
+  few_shots:
+    - input: |
+        incident INC0090412, service upi_payments, CI upi-sw-app-03, enterprise/critical,
+        detected 2026-08-22T01:05+05:30, responded 01:12, bridge 01:25, resolved 03:20,
+        change CHG0045188 (timeout parameter update on UPI switch), customer updates 3,
+        classification change_related / faulty switch timeout parameter / P1 /
+        change_advisory, SLA: response 7 min met, resolution 135 min met, bridge 20 min met,
+        compliant.
+      output: |
+        {"incident_id": "INC0090412", "title": "UPI payments - collect requests failed after switch timeout change",
+         "priority": "P1", "root_cause_category": "change_related",
+         "executive_summary": "Between 01:05 and 03:20 IST on 22 August 2026 most UPI collect requests processed by CLT-BNK failed with error U30. The failures began immediately after change CHG0045188 reduced the transaction timeout on the UPI switch application tier. The change was rolled back at 03:10 IST and the success rate returned to normal by 03:20 IST. All SLA targets for a P1 incident were met.",
+         "impact_statement": "UPI collect transactions for all customers were affected for 135 minutes, with the success rate falling to 12 percent. UPI pay and other channels were not affected.",
+         "timeline": [
+          {"timestamp": "2026-08-22T01:05:00+05:30", "actor_role": "monitoring", "action": "UPI collect success rate alert below 50 percent"},
+          {"timestamp": "2026-08-22T01:12:00+05:30", "actor_role": "L2", "action": "Acknowledged alert and engaged payments L3"},
+          {"timestamp": "2026-08-22T01:25:00+05:30", "actor_role": "incident_manager", "action": "Major incident bridge opened"},
+          {"timestamp": "2026-08-22T03:10:00+05:30", "actor_role": "change_manager", "action": "Rollback of CHG0045188 approved and executed"},
+          {"timestamp": "2026-08-22T03:20:00+05:30", "actor_role": "L3", "action": "Success rate back to baseline; service restored"}],
+         "five_whys": [
+          {"level": 1, "question": "Why did UPI collect requests fail?", "answer": "The switch timed out waiting for the remitter bank response and returned error U30."},
+          {"level": 2, "question": "Why did the switch time out?", "answer": "CHG0045188 had lowered the collect timeout below the normal response time of remitter banks."},
+          {"level": 3, "question": "Why was a timeout below normal response time approved?", "answer": "The change was tested in UAT with a simulator that responds instantly, so the impact was not visible."},
+          {"level": 4, "question": "Why did testing use only a simulator?", "answer": "The change test plan template does not require latency-realistic testing for parameter changes."}],
+         "root_cause_statement": "A timeout parameter set by CHG0045188 was shorter than real remitter-bank response times; the change test plan did not require latency-realistic testing for parameter changes.",
+         "contributing_factors": ["UAT simulator responds without realistic latency", "No automated post-change success-rate check"],
+         "corrective_actions": [
+          {"action_type": "corrective", "description": "Restore previous collect timeout value and record it as the approved baseline", "owner_team": "payments_l3", "due_in_days": 1},
+          {"action_type": "preventive", "description": "Add latency-realistic test step to the change test plan template for all switch parameter changes", "owner_team": "change_advisory", "due_in_days": 21},
+          {"action_type": "detective", "description": "Add automated 15-minute post-change success-rate gate with auto-rollback trigger", "owner_team": "payments_l3", "due_in_days": 45}],
+         "sla_summary": "Priority P1. Response 7 minutes, resolution 135 minutes, bridge opened at 20 minutes; no SLA rule breached. No problem record required by SLA rules; RCA mandatory as P1.",
+         "lessons_learned": ["Parameter changes need production-like latency testing", "Post-change health gates shorten detection and rollback time"]}
+template:
+  system: |
+    {{ system_policy }}
+  user: |
+    ## RCA template rules
+    {{ business_rules }}
+    ## Worked example
+    {% for ex in few_shots %}
+    Input summary:
+    {{ ex.input }}
+    Report:
+    {{ ex.output }}
+    {% endfor %}
+    ## Audience
+    {{ input.audience }}
+    ## Incident, classification and SLA assessment
+    {{ input_json }}
+
+    Write the RCA now. Return ONLY a JSON object that validates against this JSON Schema:
+    {{ output_json_schema }}

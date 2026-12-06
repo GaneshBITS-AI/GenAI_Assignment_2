@@ -1,0 +1,2 @@
+accuracy,avg_input_tokens,avg_output_tokens,escalation_accuracy,est_cost_usd_total,latency_p50_s,latency_p95_s,macro_f1,model,n_cases,primary_metric,primary_value,priority_accuracy,prompt_id,refusals,repaired_json,repaired_reprompt,schema_valid_after_repair,schema_valid_first_pass,think_leak,version
+0.9524,3131,254,0.6667,0.0192,7.29,14.24,0.8857,qwen2.5-7b-instruct,21,macro_f1,0.8857,1.0,rootcause_classifier,0,0,9,1.0,0.5714,0,1.0.0

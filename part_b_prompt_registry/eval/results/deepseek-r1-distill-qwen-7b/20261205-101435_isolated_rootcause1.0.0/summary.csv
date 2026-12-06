@@ -1,0 +1,2 @@
+accuracy,avg_input_tokens,avg_output_tokens,escalation_accuracy,est_cost_usd_total,latency_p50_s,latency_p95_s,macro_f1,model,n_cases,primary_metric,primary_value,priority_accuracy,prompt_id,refusals,repaired_json,repaired_reprompt,schema_valid_after_repair,schema_valid_first_pass,think_leak,version
+0.4762,3534,1013,0.381,0.1325,71.83,92.99,0.3545,deepseek-r1-distill-qwen-7b,21,macro_f1,0.3545,0.8571,rootcause_classifier,0,7,10,0.8571,0.0476,0,1.0.0
