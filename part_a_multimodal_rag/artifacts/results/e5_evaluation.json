@@ -1,0 +1,534 @@
+{
+  "golden": {
+    "all": {
+      "n": 3,
+      "recall@5": 0,
+      "mrr": 0.0,
+      "correct_lexical": 0.3333333333333333,
+      "judge_correctness(0-2)": 0.6666666666666666,
+      "judge_faithfulness(0-2)": 0.6666666666666666,
+      "citation_correct": 0
+    },
+    "text": {
+      "n": 1,
+      "recall@5": 0,
+      "mrr": 0.0,
+      "correct_lexical": 1,
+      "judge_correctness(0-2)": 2,
+      "judge_faithfulness(0-2)": 2,
+      "citation_correct": 0
+    },
+    "table": {
+      "n": 1,
+      "recall@5": 0,
+      "mrr": 0.0,
+      "correct_lexical": 0,
+      "judge_correctness(0-2)": 0,
+      "judge_faithfulness(0-2)": 0,
+      "citation_correct": 0
+    },
+    "image": {
+      "n": 1,
+      "recall@5": 0,
+      "mrr": 0.0,
+      "correct_lexical": 0,
+      "judge_correctness(0-2)": 0,
+      "judge_faithfulness(0-2)": 0,
+      "citation_correct": 0
+    }
+  },
+  "agreement": {
+    "agreement_rate": 0.6666666666666666,
+    "cohen_kappa": 0.39999999999999997,
+    "pearson(auto_relevance, judge_correctness)": 0.5,
+    "auto_pass_rate": 0.6666666666666666,
+    "gold_pass_rate": 0.3333333333333333,
+    "false_pass(auto says ok, gold wrong)": 1,
+    "false_fail(auto says bad, gold right)": 0
+  },
+  "synthetic": {
+    "text": {
+      "n": 15,
+      "hit@5_chunk": 0.7333333333333333,
+      "hit@5_page": 0.8
+    },
+    "table": {
+      "n": 15,
+      "hit@5_chunk": 0.6,
+      "hit@5_page": 0.6666666666666666
+    },
+    "image": {
+      "n": 15,
+      "hit@5_chunk": 0.4,
+      "hit@5_page": 0.4666666666666667
+    }
+  },
+  "rows": [
+    {
+      "qid": "Q001",
+      "modality": "table",
+      "question": "What was the Gross NPA ratio of <Bank> as of 31 March 2024?",
+      "gold": "2.24%",
+      "answer": "The Gross NPA ratio of Axis Bank as of 31 March 2024 was 1.43%. [S4]",
+      "refused": false,
+      "reason": "",
+      "guard_flags": [],
+      "correct": 0,
+      "token_f1": 0.0,
+      "numeric_match": 0.0,
+      "citation_correct": 0,
+      "grounding": 0.889,
+      "k": 5,
+      "recall@1": 0,
+      "recall@3": 0,
+      "recall@5": 0,
+      "recall@10": 0,
+      "mrr": 0.0,
+      "first_rel_rank": null,
+      "latency_s": 2.2744,
+      "input_tokens": 1435,
+      "output_tokens": 31,
+      "judge_correctness": 0,
+      "judge_faithfulness": 0,
+      "judge_reason": "Incorrect bank, ratio, and date.",
+      "failure_type": "retrieval_miss",
+      "auto_faithfulness": 2,
+      "auto_relevance": 2,
+      "auto_pass": 1,
+      "gold_pass": 0
+    },
+    {
+      "qid": "Q002",
+      "modality": "text",
+      "question": "By how many percentage points did RBI raise risk weights on unsecured consumer credit in November 2023?",
+      "gold": "25 percentage points, to 125 per cent",
+      "answer": "RBI increased the risk weights on consumer credit exposure of NBFCs, excluding housing loans, educational loans, vehicle loans, and loans against gold jewellery, from 100 to 125 per cent in November 2023 [S3]. This indicates a raise of 25 percentage points [S2].",
+      "refused": false,
+      "reason": "",
+      "guard_flags": [],
+      "correct": 1,
+      "token_f1": 0.303,
+      "numeric_match": 1.0,
+      "citation_correct": 0,
+      "grounding": 0.8,
+      "k": 5,
+      "recall@1": 0,
+      "recall@3": 0,
+      "recall@5": 0,
+      "recall@10": 0,
+      "mrr": 0.0,
+      "first_rel_rank": null,
+      "latency_s": 2.8375,
+      "input_tokens": 1614,
+      "output_tokens": 69,
+      "judge_correctness": 2,
+      "judge_faithfulness": 2,
+      "judge_reason": "Correct facts, supported by context, directly answers the question.",
+      "failure_type": "ok",
+      "auto_faithfulness": 2,
+      "auto_relevance": 2,
+      "auto_pass": 1,
+      "gold_pass": 1
+    },
+    {
+      "qid": "Q003",
+      "modality": "image",
+      "question": "According to the chart in the Q2 FY25 investor presentation, what share of <Bank>'s transactions were digital?",
+      "gold": "97%",
+      "answer": "I could not find enough evidence in the indexed documents to answer this reliably.",
+      "refused": true,
+      "reason": "no_evidence",
+      "guard_flags": [
+        "refusal"
+      ],
+      "correct": 0,
+      "token_f1": 0.0,
+      "numeric_match": 0.0,
+      "citation_correct": 0,
+      "grounding": 1.0,
+      "k": 5,
+      "recall@1": 0,
+      "recall@3": 0,
+      "recall@5": 0,
+      "recall@10": 0,
+      "mrr": 0.0,
+      "first_rel_rank": null,
+      "latency_s": 1.2283,
+      "input_tokens": 1304,
+      "output_tokens": 16,
+      "judge_correctness": 0,
+      "judge_faithfulness": 0,
+      "judge_reason": "No relevant data found, off-topic.",
+      "failure_type": "retrieval_miss",
+      "auto_faithfulness": 0,
+      "auto_relevance": 0,
+      "auto_pass": 0,
+      "gold_pass": 0
+    }
+  ],
+  "synthetic_rows": [
+    {
+      "modality": "text",
+      "question": "Which award did Kotak Mahindra Bank receive in 2025 for its digital transformation program?",
+      "chunk_id": "IDFC_FIRST_Bank_Investor_Presentation_Q4FY26_042d7e::p70::t97",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "text",
+      "question": "In which year did the Bank embed ESG- and climate-related risks and opportunities into its annual Internal Capital Adequacy Assessment Process (ICAAP)?",
+      "chunk_id": "Axis_Bank_Annual_Report_2024_25_Statutory_Report_cdd4ed::p66::t219",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "What is the financial leverage of the fund in Case 1?",
+      "chunk_id": "RBI_Master_Direction_Capital_Charge_Credit_Risk__708bb7::p85::t154",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "What has the supervisory haircut of 2 per cent been scaled down using?",
+      "chunk_id": "RBI_Master_Direction_Capital_Adequacy_Prudential_5345bc::p194::t350",
+      "chunk_rank": 2,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "What information should be provided for both domestic and overseas banking units according to Item No.13.6.1 & 13.6.2?",
+      "chunk_id": "RBI_Master_Direction_Branch_Authorisation_2025_ecd838::p59::t100",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "What was the Gross NPA Amount in 2017-18?",
+      "chunk_id": "Punjab_National_Bank_Analyst_Presentation_Q1FY26_f8b0b5::p6::t9",
+      "chunk_rank": 3,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "What was the collection efficiency percentage for the Bank in Q4 FY25?",
+      "chunk_id": "IDFC_FIRST_Bank_Investor_Presentation_Q3FY26_1eecee::p30::t36",
+      "chunk_rank": 3,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "What was the retail loan book of Capital First in 2010 in crore INR?",
+      "chunk_id": "IDFC_FIRST_Bank_Investor_Presentation_Q1FY26_75c320::p78::t91",
+      "chunk_rank": 8,
+      "hit@5_chunk": 0,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "When did the first Monetary Policy Committee meeting held in the period from October 2025 to March 2026 take place?",
+      "chunk_id": "RBI_Monetary_Policy_Report_Apr2026_299d5e::p102::t310",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "Who is the Managing Director & CEO of the bank as of 2025?",
+      "chunk_id": "Axis_Bank_Annual_Report_2024_25_Statutory_Report_cdd4ed::p105::t330",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "text",
+      "question": "When did the RBI issue the guidelines on compensation for whole-time directors, CEO, material risk takers, and control function staff?",
+      "chunk_id": "Axis_Bank_Annual_Report_2024_25_Statutory_Report_cdd4ed::p94::t298",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "text",
+      "question": "In which index is IDFC FIRST BANK a constituent as of September 2025?",
+      "chunk_id": "IDFC_FIRST_Bank_Investor_Presentation_Q2FY26_a19dfd::p84::t104",
+      "chunk_rank": 2,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "What is the time frame given to a bank for opening an outlet in a URC?",
+      "chunk_id": "RBI_Master_Direction_Branch_Authorisation_2025_ecd838::p12::t19",
+      "chunk_rank": 2,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "What should a bank do if it values its derivatives and SFTs liabilities considering its own creditworthiness?",
+      "chunk_id": "RBI_Master_Direction_Capital_Adequacy_Prudential_5345bc::p77::t145",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "text",
+      "question": "What is the maximum number of listed companies in which an independent director of the Bank can serve as an independent director?",
+      "chunk_id": "Axis_Bank_Annual_Report_2024_25_Statutory_Report_cdd4ed::p74::t244",
+      "chunk_rank": 2,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "Who is the MD & CEO of SBI Cards & Payment Services Ltd?",
+      "chunk_id": "SBI_Annual_Report_2024_25_Corporate_Governance_R_9d6322::p15::t112",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "table",
+      "question": "What was the total value of ITBs and ATBs outstanding as on March 31, 2023?",
+      "chunk_id": "RBI_Annual_Report_2025_26_07_Public_Debt_Managem_6122bc::p6::t27",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "What was the change in Net NPA from the previous year to the year ended in this data?",
+      "chunk_id": "SBI_Analyst_Presentation_Q4FY26_c3b4a2::p8::t78",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "table",
+      "question": "What is the total amount to be paid by the borrower in Rupees?",
+      "chunk_id": "RBI_Master_Direction_Responsible_Business_Conduc_52488d::p97::t288",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "What was the Credit-GDP Ratio in 2008?",
+      "chunk_id": "RBI_Annual_Report_2025_26_AppT4_Inflation_Money__83e3a5::p1::t7",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "What change was made to the weighting of the 'Food and Beverages' category in the new CPI?",
+      "chunk_id": "RBI_Monetary_Policy_Report_Apr2026_299d5e::p81::t417",
+      "chunk_rank": 4,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "What is the total balance sheet equity of SBI Foundation in crores?",
+      "chunk_id": "SBI_Annual_Report_2024_25_Pillar3_Disclosures_43e68c::p4::t76",
+      "chunk_rank": 3,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "What is the code for Investments (including those under Repos but excluding Reverse Repos) in the given table?",
+      "chunk_id": "RBI_Master_Direction_Asset_Liability_Management__3d9643::p121::t453",
+      "chunk_rank": 4,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "How much amount was misappropriated in the first fraud case involving misappropriation & criminal breach of trust through mobile app?",
+      "chunk_id": "Axis_Bank_Annual_Report_2024_25_Statutory_Report_cdd4ed::p11::t373",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "What was the CD Ratio in 2019-2020?",
+      "chunk_id": "Punjab_Sind_Bank_Investor_Presentation_Q3FY26_9008da::p9::t69",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "table",
+      "question": "How many columns are there in the table for the detail of Nominee(s)/Survivor(s)?",
+      "chunk_id": "RBI_Master_Direction_Responsible_Business_Conduc_52488d::p138::t301",
+      "chunk_rank": 6,
+      "hit@5_chunk": 0,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "What is the reference number for common share capital issued by subsidiaries and held by third parties under Basel III common disclosure template?",
+      "chunk_id": "RBI_Master_Direction_Capital_Adequacy_Prudential_5345bc::p361::t848",
+      "chunk_rank": 4,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "table",
+      "question": "What type of financial instruments are mentioned in the chunk?",
+      "chunk_id": "RBI_Master_Direction_Asset_Liability_Management__3d9643::p121::t452",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "table",
+      "question": "What was the Gross NPA Opening Balance in March 2025?",
+      "chunk_id": "Punjab_Sind_Bank_Analyst_Presentation_Q2FY26_2deddb::p20::t71",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "table",
+      "question": "What was the percentage variation in earnings from Rupee Securities and discounted instruments from 2024-25 to 2025-26?",
+      "chunk_id": "RBI_Annual_Report_2025_26_12_RBI_Accounts_a23f30::p25::t104",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "image",
+      "question": "What is the date mentioned in the caption?",
+      "chunk_id": "IndusInd_Bank_Investor_Presentation_Q1FY27_45dbe5::p39::i89",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "image",
+      "question": "What is the fiscal year covered in the HDFC Bank Parivartan CSR report mentioned in the caption?",
+      "chunk_id": "HDFC_Bank_Parivartan_CSR_Report_2024_25_31a678::p10::i186",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "image",
+      "question": "What is the caption for this image?",
+      "chunk_id": "HDFC_Bank_Parivartan_CSR_Report_2024_25_31a678::p9::i175",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "image",
+      "question": "What was the permanent workforce count at the Bank as of March 31, 2026?",
+      "chunk_id": "Kotak_Mahindra_Bank_Investor_Presentation_Aug202_b3bf66::p25::i67",
+      "chunk_rank": 14,
+      "hit@5_chunk": 0,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "image",
+      "question": "What specific areas does Parivartan focus on for skill development in youth?",
+      "chunk_id": "HDFC_Bank_Parivartan_CSR_Report_2024_25_31a678::p9::i180",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "image",
+      "question": "What type of business structure is mentioned in the chunk?",
+      "chunk_id": "IndusInd_Bank_Investor_Presentation_Q4FY26_361a98::p22::i81",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "image",
+      "question": "What is the maximum reward percentage mentioned for the savings account?",
+      "chunk_id": "IndusInd_Bank_Investor_Presentation_Q3FY26_6130a9::p21::i80",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "image",
+      "question": "What is the starting interest rate for SBI car loans in the 2024-25 annual report?",
+      "chunk_id": "SBI_Annual_Report_2024_25_Directors_Report_1bc863::p60::i352",
+      "chunk_rank": 2,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "image",
+      "question": "What is the caption of the image?",
+      "chunk_id": "IDFC_FIRST_Bank_Investor_Presentation_Q2FY27_1cc73d::p18::i183",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "image",
+      "question": "What feature does the system enable for faster decision making?",
+      "chunk_id": "Axis_Bank_Press_Release_Investor_Presentation_Q3_192b14::p49::i212",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "image",
+      "question": "What is the maximum loan amount and tenure offered under the PSB scheme for financing farmers?",
+      "chunk_id": "Punjab_Sind_Bank_Analyst_Presentation_Q2FY26_2deddb::p38::i163",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "image",
+      "question": "What is the name of the bank mentioned in the caption?",
+      "chunk_id": "RBI_Master_Direction_Digital_Banking_Channels_20_3a45c7::p1::i18",
+      "chunk_rank": null,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    },
+    {
+      "modality": "image",
+      "question": "In which state is the village mentioned in the caption located where women feel safe to attend their evening SHG meetings?",
+      "chunk_id": "HDFC_Bank_Parivartan_CSR_Report_2024_25_31a678::p20::i221",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "image",
+      "question": "In which year did the entity consider becoming the first Non-Banking Financial Company (NBFC) to get a banking license?",
+      "chunk_id": "Kotak_Mahindra_Bank_Investor_Presentation_Aug202_b3bf66::p5::i46",
+      "chunk_rank": 1,
+      "hit@5_chunk": 1,
+      "hit@5_page": 1
+    },
+    {
+      "modality": "image",
+      "question": "What is the CSR report period mentioned in the HDFC Bank Parivartan CSR Report 2024-25?",
+      "chunk_id": "HDFC_Bank_Parivartan_CSR_Report_2024_25_31a678::p4::i160",
+      "chunk_rank": 13,
+      "hit@5_chunk": 0,
+      "hit@5_page": 0
+    }
+  ],
+  "failure_counts": {
+    "retrieval_miss": 2
+  }
+}

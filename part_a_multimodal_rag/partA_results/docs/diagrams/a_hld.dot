@@ -1,0 +1,57 @@
+digraph HLD {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=13, nodesep=0.35, ranksep=0.45, pad=0.3, bgcolor="white",
+         label="Part A - High-Level Design: Multimodal Document Retrieval System (Banking & Finance)", labelloc=t, fontsize=18];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#ffffff", color="#5b6b7f", penwidth=1.2, margin="0.15,0.07"];
+  edge  [color="#5b6b7f", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_ing {
+    label="INGESTION PATH (offline, once per corpus)"; style="rounded,filled"; fillcolor="#eef4fb"; color="#9db4d3"; fontsize=13;
+    corpus [label="Corpus\n>=100 PDFs / PPTX\n+ manifest.csv", shape=folder, fillcolor="#dbe8f7"];
+    subgraph cluster_parse { label="Multimodal parsing"; style="rounded,dashed"; color="#9db4d3"; fillcolor="#f5f9fd";
+      ptext  [label="Text\nPyMuPDF blocks, headings\npython-pptx frames + notes"];
+      ptable [label="Tables\nfind_tables() / pptx tables\n-> markdown"];
+      pimg   [label="Images & charts\nOCR (Tesseract, 2 modes)\nPPT chart XML -> data\nYOLO crops (optional)"];
+      pscan  [label="Scanned pages\nfull-page OCR"];
+    }
+    chunk [label="Chunking per modality\nstructure-aware 320 tok\ntable row-groups, header kept\ncontextual header"];
+    onto  [label="Ontology tagger\n(rule-based, 0 tokens)\ndoc_type | topic | FY\ninstitution | modality", fillcolor="#fff4d6", color="#c9a23f"];
+    emb   [label="Embeddings\nBAAI/bge-small-en-v1.5"];
+    store [label="Vector store\nFAISS exact IP\n+ BM25 + metadata (JSONL)", shape=cylinder, fillcolor="#dbe8f7"];
+    rec   [label="Preprocessing record\n+ corpus inventory", shape=note, fillcolor="#f7f7f7"];
+    corpus -> {ptext ptable pimg pscan};
+    {ptext ptable pimg pscan} -> chunk -> onto -> emb -> store;
+    chunk -> rec [style=dashed];
+  }
+
+  subgraph cluster_q {
+    label="QUERY PATH (online, per question)"; style="rounded,filled"; fillcolor="#eefaf1"; color="#9fcfac"; fontsize=13;
+    user  [label="Analyst\n(question, session)", shape=oval, fillcolor="#d5f0dc"];
+    dos   [label="DoS guard\ntoken bucket, size cap,\nconcurrency cap", fillcolor="#fde2e2", color="#c96a6a"];
+    ig    [label="Input guardrail\ninjection | PII | scope", fillcolor="#fde2e2", color="#c96a6a"];
+    route [label="Ontology router\nFY / institution filters\ntopic + modality intent", fillcolor="#fff4d6", color="#c9a23f"];
+    mem   [label="Short-term memory\nfollow-up rewrite\n(last 3 turns)", fillcolor="#efe6fa", color="#8f6fc0"];
+    cache [label="Semantic cache\n(long-term)", shape=cylinder, fillcolor="#efe6fa", color="#8f6fc0"];
+    ret   [label="Hybrid multimodal retrieval\ndense + BM25 -> RRF\nmetadata filter, modality boost\ncross-encoder rerank\ntoken budget (top-5, 1.4k tok)"];
+    prm   [label="Prompt builder\nJinja2 + ontology placeholders\nself-optimised instruction", fillcolor="#fff4d6", color="#c9a23f"];
+    llm   [label="LLM\nQwen2.5-7B-Instruct\n(Ollama, temp 0, seed 42)", fillcolor="#dbe8f7"];
+    og    [label="Output guardrail\ncitations valid, grounding,\nnumbers in sources, refusal", fillcolor="#fde2e2", color="#c96a6a"];
+    ans   [label="Grounded answer\n+ [S#] citations (doc, page, modality)", shape=oval, fillcolor="#d5f0dc"];
+    user -> dos -> ig -> route -> mem -> cache;
+    cache -> ret [label="miss"];
+    cache -> ans [label="hit", style=dashed];
+    ret -> prm -> llm -> og -> ans;
+    ans -> mem [style=dashed, label="store turn", constraint=false];
+  }
+  store -> ret [color="#2f6db5", penwidth=1.6, label="  search"];
+
+  subgraph cluster_eval {
+    label="EVALUATION & SELF-IMPROVEMENT"; style="rounded,filled"; fillcolor="#f7f2ea"; color="#cdb994"; fontsize=13;
+    gold [label="Golden set (>=30)\ntext | table | image", shape=note];
+    auto [label="Automatic eval\nref-free LLM judge\nsynthetic QG"];
+    opt  [label="Prompt optimiser\ncritique-rewrite +\nbootstrapped demos\n(dev split)"];
+    bench[label="Benchmark\nquality | tokens | P50/P95 |\nconsistency | guard overhead"];
+    gold -> bench; auto -> bench; opt -> bench [style=dashed];
+  }
+  opt -> prm [style=dashed, color="#c9a23f", label="optimized_prompt.json"];
+  og -> bench [style=dotted, arrowhead=none];
+}

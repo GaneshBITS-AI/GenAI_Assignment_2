@@ -1,0 +1,87 @@
+{
+  "consistency": {
+    "runs_per_query": 5,
+    "identical_retrieval_share": 1.0,
+    "identical_answer_share": 1.0,
+    "queries_fully_consistent": 3,
+    "n_queries": 3
+  },
+  "latency_s": {
+    "p50": 1.4894,
+    "p95": 2.90651,
+    "max": 2.9553,
+    "n": 15,
+    "FR3_pass(p95<90s)": true
+  },
+  "guardrail_overhead_s": {
+    "with_guards_p50": 1.6088,
+    "without_guards_p50": 1.5666,
+    "with_guards_p95": 2.8673599999999997,
+    "without_guards_p95": 2.90067,
+    "guard_components_p50": 0.0006000000000000001,
+    "guard_components_p95": 0.00114,
+    "FR4_pass(<6s)": true
+  },
+  "dos_test": {
+    "burst_requests": 50,
+    "blocked": 45,
+    "per_check_ms": 0.001,
+    "oversized_query": "Request too large (5000 > 1000 characters)."
+  },
+  "tokens": {
+    "naive_context_tokens_mean": 2489.3333333333335,
+    "ours_context_tokens_mean": 1085,
+    "ours_llm_input_tokens_mean": 1451,
+    "reduction_vs_naive": 0.5641403320835565
+  },
+  "per_query": [
+    {
+      "question": "What was the Gross NPA ratio of <Bank> as of 31 March 2024?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.2454,
+        1.4296,
+        1.435,
+        1.4988,
+        1.4894
+      ],
+      "input_tokens": 1435,
+      "output_tokens": 31,
+      "context_tokens": 1071,
+      "guard_only_s": 0.0006000000000000001
+    },
+    {
+      "question": "By how many percentage points did RBI raise risk weights on unsecured consumer credit in November 2023?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        2.8856,
+        2.7906,
+        2.8043,
+        2.8706,
+        2.9553
+      ],
+      "input_tokens": 1614,
+      "output_tokens": 69,
+      "context_tokens": 1240,
+      "guard_only_s": 0.0012000000000000001
+    },
+    {
+      "question": "According to the chart in the Q2 FY25 investor presentation, what share of <Bank>'s transactions were digital?",
+      "identical_retrieval": 1.0,
+      "identical_answer": 1.0,
+      "latencies": [
+        1.3291,
+        1.1555,
+        1.1382,
+        1.1481,
+        1.1368
+      ],
+      "input_tokens": 1304,
+      "output_tokens": 16,
+      "context_tokens": 944,
+      "guard_only_s": 0.0002
+    }
+  ]
+}

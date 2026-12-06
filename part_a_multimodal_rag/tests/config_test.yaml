@@ -1,0 +1,68 @@
+# Smoke-test config: synthetic fixtures, offline TF-IDF embedder, mock LLM (use with --mock)
+paths:
+  corpus_dir: tests/fixtures/corpus
+  manifest: tests/fixtures/manifest.csv
+  artifacts: artifacts_test
+  ontology: ontology/ontology.yaml
+  golden: tests/fixtures/golden_test.jsonl
+parsing:
+  ocr_engine: tesseract
+  ocr_lang: eng
+  min_image_px: 120
+  dedupe_images: true
+  ocr_scanned_pages: true
+  layout_detection: none
+  yolo_weights: juliozhao/DocLayout-YOLO-DocStructBench
+  image_captioning: none
+  vlm_model: qwen2.5vl:7b
+  render_dpi: 150
+chunking:
+  strategy: structure
+  max_tokens: 320
+  overlap_tokens: 48
+  table_max_tokens: 400
+  contextual_header: true
+embedding:
+  model: tfidf
+  query_instruction: 'Represent this sentence for searching relevant passages: '
+  passage_prefix: ''
+  batch_size: 64
+  device: auto
+retrieval:
+  dense_k: 50
+  bm25_k: 50
+  rrf_k: 60
+  modality_boost: 1.35
+  topic_boost: 1.15
+  rerank: false
+  reranker: BAAI/bge-reranker-base
+  rerank_top_n: 20
+  final_k: 5
+  context_token_budget: 1400
+  min_relevance: 0.6
+memory:
+  max_turns: 3
+  followup_rewrite: heuristic
+  semantic_cache: true
+  cache_threshold: 0.97
+  cache_file: artifacts/semantic_cache.json
+guardrails:
+  rate_limit_per_min: 20
+  burst: 5
+  max_concurrent: 4
+  max_query_chars: 1000
+  block_pii: true
+  grounding_threshold: 0.45
+  require_citations: true
+llm:
+  base_url: http://localhost:11434/v1
+  api_key: ollama
+  model: qwen2.5:7b-instruct
+  tokenizer: offline
+  temperature: 0.0
+  seed: 42
+  max_tokens: 400
+  timeout_s: 300
+prompting:
+  variant: jinja2_optimized
+  optimized_prompt_file: artifacts/optimized_prompt.json

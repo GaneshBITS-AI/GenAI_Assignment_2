@@ -1,0 +1,79 @@
+{
+  "zero_shot": {
+    "correctness": 1,
+    "faithfulness": 1,
+    "judge_correctness": 2,
+    "input_tokens": 1517,
+    "output_tokens": 173,
+    "latency_p50": 6.0861,
+    "latency_p95": 8.00328,
+    "consistency": 1
+  },
+  "fstring": {
+    "correctness": 1,
+    "faithfulness": 1,
+    "judge_correctness": 2,
+    "input_tokens": 1566,
+    "output_tokens": 130,
+    "latency_p50": 5.0205,
+    "latency_p95": 6.09924,
+    "consistency": 1
+  },
+  "three_shot": {
+    "correctness": 0,
+    "faithfulness": 0,
+    "judge_correctness": 2,
+    "input_tokens": 1891,
+    "output_tokens": 38,
+    "latency_p50": 1.9736,
+    "latency_p95": 3.3064999999999998,
+    "consistency": 1
+  },
+  "jinja2": {
+    "correctness": 1,
+    "faithfulness": 1,
+    "judge_correctness": 2,
+    "input_tokens": 1614,
+    "output_tokens": 69,
+    "latency_p50": 2.7778,
+    "latency_p95": 2.8737399999999997,
+    "consistency": 1
+  },
+  "create": {
+    "correctness": 0,
+    "faithfulness": 0,
+    "judge_correctness": 2,
+    "input_tokens": 1633,
+    "output_tokens": 47,
+    "latency_p50": 2.0712,
+    "latency_p95": 3.3978900000000003,
+    "consistency": 1
+  },
+  "react": {
+    "correctness": 1,
+    "faithfulness": 1,
+    "judge_correctness": 2,
+    "input_tokens": 3293,
+    "output_tokens": 147,
+    "latency_p50": 5.6644,
+    "latency_p95": 6.81685,
+    "consistency": 1
+  },
+  "jinja2_optimized": {
+    "correctness": 1,
+    "faithfulness": 1,
+    "judge_correctness": 2,
+    "input_tokens": 1614,
+    "output_tokens": 69,
+    "latency_p50": 2.8556,
+    "latency_p95": 2.87477,
+    "consistency": 1
+  },
+  "naive_whole_pages": {
+    "correctness": 0,
+    "input_tokens": 2359,
+    "output_tokens": 126,
+    "latency_p50": 5.851147031999972,
+    "latency_p95": 5.851147031999972
+  }
+}
